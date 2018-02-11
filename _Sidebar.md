@@ -16,3 +16,7 @@
 
 ### Antenna set-up
 **[[Position your antenna dish|Antenna-Positioning]]**
+
+### Additional Information
+**[[Understanding the GUI]]**
+
