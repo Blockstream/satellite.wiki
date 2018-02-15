@@ -1,3 +1,19 @@
-Welcome to the Blockstream Satellite receiver wiki. Here you can find all the
-information regarding hardware and software to get your receiver up and running.
+This wiki documents the steps required for setting up a Blockstream Satellite
+receiver. Here you can find all the information regarding hardware/software
+requirements, installation and configuration.
+
+Please refer to the instructions given for each of the following steps:
+
+1. Coverage
+    1. **[[About|Coverage-Area]]**
+    2. **[Check your coverage](https://www.blockstream.com/satellite/satellite/)**
+2. Requirements
+    1. **[[Get the Hardware|Hardware-Requirements]]**
+    2. **[[Prepare the Software|Software-Requirements]]**
+3. Installation
+    1. **[[Installing the receiver|Satellite-Receiver-Software-Installation]]**
+4. Antenna set-up
+    1. **[[Position your antenna dish|Antenna-Positioning]]**
+5. Additional Information
+    1. **[[Understanding the GUI]]**
 
