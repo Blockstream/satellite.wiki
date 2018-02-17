@@ -5,18 +5,18 @@ components.
 
 Following is a list of all the hardware required:
 
-1. 45cm Ku Band Satellite Dish (antenna)
-2. PLL LNB (linear polarization) w/ < = 200kHz LO stability
-3. LNB Power Supply
-4. LNB Mounting Bracket
-5. Software Defined Radio interface
-6. Cables, Connectors, and Mounting Hardware
+1. [45cm Ku band satellite dish (antenna)](#dish)
+2. [PLL LNB (linear polarization) w/ < = 200 kHz LO stability](#lnb)
+3. [LNB power supply](#power)
+4. [LNB mounting bracket](#mount)
+5. [Software Defined Radio (SDR) interface](#sdr)
+6. [Cables, connectors, and mounting hardware](#cable_conn)
 
-## 1. Minimum 45cm Satellite Dish (bigger is better)
+## <a name="dish"></a> 1. Minimum 45cm Satellite Dish (bigger is better)
 
-Blockstream Satellite is designed to work with small antennas only 45cm or
-larger in diameter. However, a larger antenna is always better. When possible,
-we recommend installing an antenna larger than 45cm if one is readily available.
+Blockstream Satellite is designed to work with small antennas of only 45cm in
+diameter.  However, a larger antenna is always better. When possible, we
+recommend installing an antenna larger than 45cm if one is readily available.
 60cm, 90cm, and 1.2m antennas are readily available.
 
 Other than size, the only other requirement is that the antenna will work with
@@ -33,16 +33,14 @@ Blockstream Satellite operates in Ku band.
 >Ka band:  17.7 GHz - 21.2 GHz
 
 You can always use antennas designed for higher frequencies. For example, an
-antenna designed for Ka band will work as it is designed for higher frequencies
-than Blockstream Satellite which operated in Ku band.
+antenna designed for Ka band will work, as it is designed for higher frequencies
+than the one used by Blockstream Satellite. However, a C band antenna will not
+work, as it is designed for frequencies lower than Ku band.
 
-However, a C band antenna will not work as it is designed for frequencies lower
-than Ku band.
-
-## 2. PLL LNB (linear polarization)
+## <a name="lnb"></a> 2. PLL LNB (linear polarization)
 
 The type of LNB used is critical. There are 3 parameters of an LNB that must be
-met to use Blockstream Satellite:
+met in order to use Blockstream Satellite:
 
 ### LNB Frequency Range.
 
@@ -52,21 +50,22 @@ satellite frequencies on our
 [Network Status](http://www.blockstream.com/satellite/satellite) page.
 
 For example, if you are located in North America and are using the Galaxy 18
-satellite, your frequency is 12.178 GHz.  Thus an LNB that operates from 11.7
-GHz to 12.2 GHz would work. However, if your LNB operates from 10.7 GHz to 11.7
+satellite, your frequency is 12.178 GHz. Thus an LNB that operates from 11.7 GHz
+to 12.2 GHz would work. In contrast, an LNB that operates from 10.7 GHz to 11.7
 GHz would NOT work.
 
-Note on “Universal” LNB. A Universal LNB supports multiple frequency bands,
-however it requires a 22kHz tone to be sent to the LNB to activate the switch.
-If the default frequency band (without the 22khz tone) is the same frequency
-band that will work for your satellite, a universal LNB should work. However, if
-the LNB requires the tone to activate the correct frequency band, then
-Blockstream Satellite will not work as it would require an SDR with transmit
-capability.
+**Note on “Universal” LNB:**
+
+>A Universal LNB supports multiple frequency bands, however it requires a 22 kHz
+>tone to be sent to the LNB to activate the switch.  If the default frequency
+>band (without the 22 kHz tone) is the same frequency band that will work for
+>your satellite, a universal LNB should work. However, if the LNB requires the
+>tone to activate the correct frequency band, then Blockstream Satellite will
+>not work as it would require an SDR with transmit capability.
 
 ### Linear LNB Polarization
 
-Blockstream Satellite requires a LNB with Linear Polarization. While most Ku
+Blockstream Satellite requires a LNB with **Linear Polarization**. While most Ku
 LNBs are linearly polarized, some popular satellite TV services use circular
 polarization. A circularly polarized LNB will NOT work with Blockstream
 satellite.
@@ -83,40 +82,41 @@ Blockstream Satellite requires a highly stable LNB. Most LNBs will have a
 stability parameter referred to as either “Stability” or “L.O. Stability”
 measured in +/- XX kHz or MHz.
 
-Blockstream Satellite requires the LNB have at stability measurement of `<= +/-
-200kHz`. Any higher and the system may not operate reliably.
+Blockstream Satellite requires the LNB to have a stability specification of
+`<= +/- 200kHz`. Any higher and the system may not operate reliably.
 
-## 3. LNB Power Supply
+## <a name="power"></a>  3. LNB Power Supply
 
-Most LNBs require anywhere from 13 vdc to 30vdc to be injected on the coaxial
-port to power the LNB. As this is a common requirement, many power injectors
+Most LNBs require anywhere from 13 vdc to 30 vdc to be injected on the coaxial
+port to power the LNB. Since this is a common requirement, many power injectors
 exist for this purpose.
 
 Be sure to check the power requirement of your LNB and ensure that your power
 injector matches.
 
-## 4. LNB Mounting Bracket
+## <a name="mount"></a> 4. LNB Mounting Bracket
 
 While the dish likely comes with a mounting bracket, you’ll need one designed to
 accept a universal LNB. These attach to the feed arm of the antenna and have a
 circular ring that will accept a universal LNB.
 
-## 5. Software Defined Radio Interface
+## <a name="sdr"></a>  5. Software Defined Radio Interface
 
 There exist many different Software Defined Radio (SDR) interfaces. Currently,
 Blockstream Satellite is confirmed to work with an RTL SDR model R820T2.
 
-SDRs other than the RTL may be used, but it must be supported by the GNUradio
-project and be able to receive frequencies from 950MHz to 1450MHz. Additional
-custom configuration will be required to use non-RTL SDRs.
+SDRs other than the RTL may be used, but it must be supported by the [GNU Radio
+project](https://www.gnuradio.org) and be able to receive frequencies from 950
+MHz to 1450 MHz. Additional custom configuration will be required in order to
+use SDR boards other than the RTL-SDR.
 
-## 6. Cables, Connectors and Mounting Hardware.
+## <a name="cable_conn"></a>  6. Cables, Connectors and Mounting Hardware.
 
 You’ll need to connect your SDR to the LNB power supply. The powered output of
 the power supply is then connected to the LNB. You’ll need to ensure that you
 have the necessary coaxial cable and connectors to make these interfaces.
 
-Note: Not every RTL SDR has the same interface connector. Some use the SMA
+Note: Not every RTL-SDR has the same interface connector. Some use the SMA
 connector and some use MCX. Be sure to order the correct cable and adaptors to
 make the necessary connections.
 
