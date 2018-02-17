@@ -1,8 +1,8 @@
 Three software components are needed to utilize Blockstream Satellite:
 
->Bitcoin Fibre: http://bitcoinfibre.org
+>Bitcoin FIBRE: http://bitcoinfibre.org
 >
->GNUradio: http://gnuradio.org (Version 3.7.10 or greater)
+>GNU Radio: http://gnuradio.org (Version 3.7.10 or greater)
 >
 >gr-osmosdr: https://github.com/osmocom/gr-osmosdr
 >
