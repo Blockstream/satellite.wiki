@@ -112,11 +112,12 @@ use SDR boards other than the RTL-SDR.
 
 ## <a name="cable_conn"></a>  6. Cables, Connectors and Mounting Hardware.
 
-You’ll need to connect your SDR to the LNB power supply. The powered output of
-the power supply is then connected to the LNB. You’ll need to ensure that you
-have the necessary coaxial cable and connectors to make these interfaces.
+You’ll need to connect your SDR to a non-powered port on the LNB power
+supply. The powered port of the power supply, in turn, will be connected to the
+LNB. You’ll need to ensure that you have the necessary coaxial cables and
+connectors to make these interfaces.
 
-Note: Not every RTL-SDR has the same interface connector. Some use the SMA
+**Note**: Not every RTL-SDR has the same interface connector. Some use the SMA
 connector and some use MCX. Be sure to order the correct cable and adaptors to
 make the necessary connections.
 

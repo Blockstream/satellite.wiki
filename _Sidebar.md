@@ -15,7 +15,7 @@
 **[[Installing the receiver|Satellite-Receiver-Software-Installation]]**
 
 ### Antenna set-up
-**[[Position your antenna dish|Antenna-Positioning]]**
+**[[Aligning your antenna|Antenna-Alignment]]**
 
 ### Additional Information
 **[[Understanding the GUI]]**

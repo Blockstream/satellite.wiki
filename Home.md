@@ -13,7 +13,7 @@ Please refer to the instructions given for each of the following steps:
 3. Installation
     1. **[[Installing the receiver|Satellite-Receiver-Software-Installation]]**
 4. Antenna set-up
-    1. **[[Position your antenna dish|Antenna-Positioning]]**
+    1. **[[Align your antenna dish|Antenna-Alignment]]**
 5. Additional Information
     1. **[[Understanding the GUI]]**
 
