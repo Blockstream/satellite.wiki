@@ -4,7 +4,7 @@
 ### Coverage
 **[[About|Coverage-Area]]**
 
-**[Check your coverage](https://www.blockstream.com/satellite/satellite/)**
+**[Check your coverage](https://blockstream.com/satellite/satellite/)**
 
 ### Requirements
 **[[Hardware|Hardware-Requirements]]**

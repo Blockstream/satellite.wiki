@@ -47,7 +47,7 @@ met in order to use Blockstream Satellite:
 First you must verify that the Blockstream Satellite coverage in your area
 operates within the LNB frequency range. You can check the coverage area and
 satellite frequencies on our
-[Network Status](http://www.blockstream.com/satellite/satellite) page.
+[Network Status](http://blockstream.com/satellite/satellite) page.
 
 For example, if you are located in North America and are using the Galaxy 18
 satellite, your frequency is 12.178 GHz. Thus an LNB that operates from 11.7 GHz

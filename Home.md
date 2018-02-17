@@ -6,7 +6,7 @@ Please refer to the instructions given for each of the following steps:
 
 1. Coverage
     1. **[[About|Coverage-Area]]**
-    2. **[Check your coverage](https://www.blockstream.com/satellite/satellite/)**
+    2. **[Check your coverage](https://blockstream.com/satellite/satellite/)**
 2. Requirements
     1. **[[Get the Hardware|Hardware-Requirements]]**
     2. **[[Prepare the Software|Software-Requirements]]**
