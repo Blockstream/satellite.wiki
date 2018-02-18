@@ -11,7 +11,7 @@
 
 **[[Software|Software-Requirements]]**
 
-### Installation
+### Software Installation
 **[[Installing the receiver|Satellite-Receiver-Software-Installation]]**
 
 ### Antenna set-up
