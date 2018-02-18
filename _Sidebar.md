@@ -17,6 +17,8 @@
 ### Antenna set-up
 **[[Aligning your antenna|Antenna-Alignment]]**
 
+### Run
+**[[Running the System|Running-the-System]]**
+
 ### Additional Information
 **[[Understanding the GUI]]**
-

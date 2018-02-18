@@ -14,6 +14,7 @@ Please refer to the instructions given for each of the following steps:
     1. **[[Installing the receiver|Satellite-Receiver-Software-Installation]]**
 4. Antenna set-up
     1. **[[Align your antenna dish|Antenna-Alignment]]**
-5. Additional Information
+5. Run
+    1. **[[Running the System|Running-the-System]]**
+6. Additional Information
     1. **[[Understanding the GUI]]**
-
