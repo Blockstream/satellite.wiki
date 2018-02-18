@@ -102,7 +102,7 @@ the LNB power supply is connected to the LNB, you are ready to run the
 receiver. The only missing step is to compute the frequency parameter to be
 passed as argument to the receiver application.
 
-### Compute the frequency parameter
+### <a name="freq_param"></a> Compute the frequency parameter
 
 The frequency parameter is computed based on the frequency of the satellite
 covering your location and the frequency of your LNB's local oscillator (LO)
@@ -137,7 +137,7 @@ Change to the `satellite/grc` directory and run:
 python rx_gui.py --freq [freq_in_hz] --gain [gain]
 ```
 
-**Parameters:**
+<a name="rx_parameters"></a> **Parameters:**
 
 - `freq_in_hz`: the frequency parameter, **specified in units of Hz**. That is,
 in the previous example where the computed frequency was 1276.15 MHz, the
