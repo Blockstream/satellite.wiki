@@ -1,5 +1,12 @@
-After building and installing Bitcoin FIBRE, GNU Radio and the gr-osmosdr, using
-this repository, run the following:
+After building and installing Bitcoin FIBRE, GNU Radio and the gr-osmosdr, the
+next is to compile the blocks the compose the receiver. To do so, at the root
+folder of the repository, run:
+
+```
+make
+```
+
+This will essentially do the following two steps:
 
 1. Install the GNU Radio modules from the
    [`gr-framers`](https://github.com/gr-vt/gr-framers) project by running:
