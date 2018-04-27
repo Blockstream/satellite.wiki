@@ -203,7 +203,15 @@ Satellite's system bandwidth.
 The above result is achieved when the frequency correction module in the
 receiver successfully accomplishes its task of removing most of the frequency
 error. If you observe carefully, you can see that the spectrum after correction
-(red curve) is now reasonably well centralized.
+(red curve) is now reasonably well centralized. You can also get this
+information from the console logs, which will display a message following the
+pattern that follows:
+
+```
+--------------------------------------------------------------------------------
+[Timestamp] Carrier Frequency Offset: xxx kHz (CORRECTED)
+--------------------------------------------------------------------------------
+```
 
 **Frequency still not corrected?**
 
@@ -228,13 +236,22 @@ The peak should be strong and, importantly, it should remain in place. It can be
 in any position, but it must remain in the same position for the system to be
 reliable.
 
-If a steady peak was indeed achieved, it is very likely that your receiver has
-acquired the so-called "frame synchronization" state. Have a look at the logs in
-the terminal. You should see the following message printed:
+If a steady peak has indeed been achieved, it is very likely that your receiver
+has acquired the so-called "frame synchronization" state. Have a look at the
+logs in the terminal. You should see the following message printed:
 
 ```
 ##########################################
 -- Frame synchronization acquired
+```
+
+Furthermore, at this point, the following message is expected to be printed
+periodically in the console:
+
+```
+--------------------------------------------------------------------------------
+[Timestamp] Frame Timing => LOCKED	 Timing Indicator: STRONG
+--------------------------------------------------------------------------------
 ```
 
 If frame synchronization is not yet acquired, subtly adjust the azimuth,
@@ -263,6 +280,17 @@ movements to your antenna, see if you can get the values within the two plots
 achievable, it will likely be observed in both plots of this page.
 
 ![SNR](img/snr_page_static.png?raw=true "SNR")
+
+This can also be achieved by inspecting the console logs. The SNR measurement
+corresponding to the upper plot of the above figure is periodically printed in
+the console, as follows:
+
+```
+[Timestamp] SNR [===================                     ] 8.9559 dB
+[Timestamp] SNR [===================                     ] 8.9760 dB
+[Timestamp] SNR [===================                     ] 9.0228 dB
+[Timestamp] SNR [===================                     ] 9.0793 dB
+```
 
 Lastly, we recommend performing some quick experiments with the gain parameter
 passed to the script. Try different values between 0 and 50 and see if the SNR
