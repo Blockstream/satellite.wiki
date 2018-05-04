@@ -19,10 +19,21 @@ This will essentially do the following two steps:
 
 ## Possible Issues:
 
-Ensure that your PYTHONPATH environment variable is set to the installed
-location of `gr-framers` and `gr-mods`. Usually
-`/usr/local/lib64/python2.7/site-packages` on redhat/fedora or
-`/usr/local/lib64/python2.7/dist-packages` on ubuntu.
+1. Path for Python modules
 
-Ensure your `LD_LIBRARY_PATH` environment variable is set. Typically
-`/usr/local/lib64`
+   Ensure that your PYTHONPATH environment variable is set to the installed
+   location of `gr-framers` and `gr-mods`. Usually
+   `/usr/local/lib64/python2.7/site-packages` on redhat/fedora or
+   `/usr/local/lib64/python2.7/dist-packages` on ubuntu.
+
+2. Path for shared libraries
+
+   Ensure your `LD_LIBRARY_PATH` environment variable is set. Typically
+   `/usr/local/lib64`.
+
+3. GNU Radio development package
+
+    If you see the error *Could not find a package configuration file provided
+    by "Gnuradio"* during the `cmake` step of the above build, meaning
+    `GnuradioConfig.cmake` or `gnuradio-config.cmake` files were not found, make
+    sure to install the `gnuradio-devel` or `gnuradio-dev` package.
