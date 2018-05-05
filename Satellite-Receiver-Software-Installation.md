@@ -8,14 +8,10 @@ make
 
 This will essentially do the following two steps:
 
-1. Install the GNU Radio modules from the
-   [`gr-framers`](https://github.com/gr-vt/gr-framers) project by running:
+1. Clone and install the GNU Radio modules from the
+   [`gr-framers`](https://github.com/gr-vt/gr-framers) project.
 
-   ` ./install_gr_framers.sh`
-
-2. Install the Blockstream GNU Radio modules:
-
-    `./install_mods.sh`
+2. Install the Blockstream GNU Radio modules.
 
 ## Possible Issues:
 
