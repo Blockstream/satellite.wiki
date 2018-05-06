@@ -20,3 +20,5 @@
 
 ### Additional Information
 **[[Understanding the GUI]]**
+
+**[[Frequent issues and questions|Frequent-Issues-and-Questions]]**

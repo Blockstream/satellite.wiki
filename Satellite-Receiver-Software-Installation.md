@@ -34,9 +34,3 @@ This will essentially do the following two steps:
     `GnuradioConfig.cmake` or `gnuradio-config.cmake` files were not found, make
     sure to install the `gnuradio-devel` or `gnuradio-dev` package.
 
-4. Permission to access the RTL-SDR dongle
-
-    When running the receiver, your user needs to have permission to access the
-    RTL-SDR. Try running `rtl_test` and check if it works. If it does not, but
-    `sudo rtl_test` does work, try adding your user to the `rtlsdr` group. That
-    is, `usermod -a -G rtlsdr your_user`.

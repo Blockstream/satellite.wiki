@@ -17,4 +17,5 @@ Please refer to the instructions given for each of the following steps:
     1. **[[Running the system|Running-the-System]]**
 6. Additional Information
     1. **[[Understanding the GUI]]**
+    2. **[[Frequent issues and questions|Frequent-Issues-and-Questions]]**
 
