@@ -1,6 +1,6 @@
-After building and installing Bitcoin FIBRE, GNU Radio and the gr-osmosdr, the
-next is to compile the blocks the compose the receiver. To do so, at the root
-folder of the repository, run:
+After building and installing GNU Radio and OsmoSDR, the next step is to compile
+the blocks that compose the Blockstream Satellite receiver. To do so, at the
+root folder of the repository, run:
 
 ```
 make
