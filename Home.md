@@ -6,12 +6,11 @@ Please refer to the instructions given for each of the following steps:
 
 1. Coverage
     1. **[[About|Coverage-Area]]**
-    2. **[Check your coverage](https://blockstream.com/satellite/satellite/)**
 2. Requirements
     1. **[[Get the hardware|Hardware-Requirements]]**
-    2. **[[Install the required software|Software-Requirements]]**
+    2. **[[Install the required softwares|Software-Requirements]]**
 3. Installation
-    1. **[[Installing the receiver|Satellite-Receiver-Software-Installation]]**
+    1. **[[Installing the Blockstream Satellite receiver|Satellite-Receiver-Software-Installation]]**
 4. Antenna set-up
     1. **[[Align your antenna dish|Antenna-Alignment]]**
 5. Run

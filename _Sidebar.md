@@ -4,15 +4,13 @@
 ### Coverage
 **[[About|Coverage-Area]]**
 
-**[Check your coverage](https://blockstream.com/satellite/satellite/)**
-
 ### Requirements
 **[[Hardware|Hardware-Requirements]]**
 
 **[[Software|Software-Requirements]]**
 
-### Software Installation
-**[[Installing the receiver|Satellite-Receiver-Software-Installation]]**
+### Installation
+**[[Satellite receiver installation|Satellite-Receiver-Software-Installation]]**
 
 ### Antenna set-up
 **[[Aligning your antenna|Antenna-Alignment]]**
