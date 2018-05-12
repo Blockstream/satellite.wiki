@@ -78,12 +78,13 @@ and will NOT work with Blockstream Satellite.
 
 ### LNB L.O. Stability
 
-Blockstream Satellite requires a highly stable LNB. Most LNBs will have a
-stability parameter referred to as either “Stability” or “L.O. Stability”
-measured in +/- XX kHz or MHz.
-
-Blockstream Satellite requires the LNB to have a stability specification of
-`<= +/- 200kHz`. Any higher and the system may not operate reliably.
+Most LNBs will have a stability parameter referred to as either
+“Stability” or “L.O. Stability” measured in +/- XX kHz or MHz. A
+stability specification of `<= +/- 150kHz` is preferable for the
+Blockstream Satellite system. However, if you would like (or you need)
+to use a less stable LNB, it can also be used. The difference is that,
+in this case, you will need to run the system in **Scan Mode**, as
+described in [[Running the system|Running-the-System#scan_mode]].
 
 ## <a name="power"></a>  3. LNB Power Supply
 
