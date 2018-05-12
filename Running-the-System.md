@@ -1,18 +1,18 @@
 ## Run the Receiver
 
-First change to the `satellite/grc` directory. Then run one of the two receiver
-applications, either the one that launches a graphical user interface (GUI) or
-the lighter terminal-only application.
+First change to the root directory. Then run one of the two receiver
+applications, either the one that launches a graphical user interface
+(GUI) or the lighter terminal-only application.
 
 ### GUI Mode
 
 ```
-python rx_gui.py --freq [freq_in_hz] --gain [gain]
+./rx_gui.py -f [freq_in_hz] -g [gain]
 ```
 ### Non-GUI Mode
 
 ```
-python rx.py --freq [freq_in_hz] --gain [gain]
+./rx.py -f [freq_in_hz] -g [gain]
 ```
 
 **Parameters:**
@@ -27,7 +27,7 @@ for the computation of the frequency parameter.
 **Example:**
 
 ```
-python rx.py --freq 1276150000 --gain 40
+./rx.py -f 1276150000 -g 40
 ```
 
 ## Run Bitcoin FIBRE

@@ -131,10 +131,10 @@ sat_freq - lnb_freq = freq_param
 
 ### Run the Receiver application (GUI mode)
 
-Change to the `satellite/grc` directory and run:
+Change to the root directory and run:
 
 ```
-python rx_gui.py --freq [freq_in_hz] --gain [gain]
+./rx_gui.py -f [freq_in_hz] -g [gain]
 ```
 
 <a name="rx_parameters"></a> **Parameters:**
@@ -150,7 +150,7 @@ later.
 **Example:**
 
 ```
-python rx_gui.py --freq 1276150000 --gain 40
+./rx_gui.py -f 1276150000 -g 40
 ```
 
 ### Possible Issues
@@ -298,10 +298,10 @@ improves, for example:
 
 ```
 # Attempt 1
-python rx_gui.py --freq 1276150000 --gain 35
+./rx_gui.py --freq 1276150000 --gain 35
 
 # Attempt 2
-python rx_gui.py --freq 1276150000 --gain 45
+./rx_gui.py --freq 1276150000 --gain 45
 ```
 
 **NOTE:**
