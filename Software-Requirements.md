@@ -14,24 +14,24 @@ use binary packages or use PyBOMBS.
 ## From Binary Package Manager
 
 Make sure that you install GNU Radio 3.7.10 or later. The following
-commands attempt to install 3.7.12, but you can try 3.7.10 or 3.7.11
-in case 3.7.12 is unavailable.
+commands attempt to install 3.7.11, but you can try 3.7.10 or any
+later version in case 3.7.11 is unavailable.
 
 **Debian/Ubuntu and derivates**:
 ```
-apt install gnuradio=3.7.12\* gr-osmosdr
+apt install gnuradio=3.7.11\* gr-osmosdr
 ```
 
 **Fedora**
 
 ```
-dnf install gnuradio-3.7.12* gr-osmosdr
+dnf install gnuradio-3.7.11* gr-osmosdr
 ```
 
 **RHEL/CentOS**
 
 ```
-yum install gnuradio-3.7.12* gr-osmosdr
+yum install gnuradio-3.7.11* gr-osmosdr
 ```
 
 **NOTE:** It is possible that you will also need to install the
