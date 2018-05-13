@@ -75,6 +75,60 @@ For more options, check the help:
 ./rx.py -h
 ```
 
+## <a name="split_mode"></a> Split Receiver Mode (Using Raspberry Pi)
+
+The split receiver mode is intended to support the case where a Raspberry Pi or
+any small form factor computer is connected to the LNB/dish and the data is
+ultimately supposed to be processed at another PC. This can be useful when, due
+to space and cabling limitations, it is preferable to use a small form factor
+computer connected to the antenna.
+
+<img src="img/split_rx.png" width="80%"/>
+
+In this mode, the receiver stack is split between the Raspberry Pi and the
+PC. The Raspberry Pi implements the lower part of the stack, namely the layer
+that is closer to the physical medium. The PC, then, implements the upper part
+of the stack and delivers the data to the Bitcoin FIBRE application. They
+communicate with each other via TCP.
+
+To use this setup, first, in the Raspberry Pi, run:
+```
+./rx_lower -f [freq_in_hz] -i [IP] -p [Port]
+```
+where `[ip]` should be set to the IP address of the local (Raspberry Pi's)
+network interface and port is the TCP port to be used.
+
+**NOTE**:
+
+> 1. The `rx_lower` application behaves as TCP server, so it should be executed
+> first.
+> 2. In case multiple network interfaces are used in the Raspberry, make sure to
+> use the IP address of the interface that is in the same network of the PC.
+
+Then, in the PC, run:
+```
+./rx_upper -i [Server IP] -p [Server Port]
+```
+where `[Server IP]` and `[Server Port]` are the ones that were used for the
+`rx_lower` application (the TCP server).
+
+**NOTE**:
+> 1. The upper Rx behaves as client to the TCP server opened in the lower Rx.
+> 2. The receive data flow streamed from the Raspberry Pi to the PC requires
+> around 10 to 12 Mbps.
+
+**Example:**
+
+Raspberry PI:
+```
+./rx_lower.py -f 1276150000 -i 10.0.0.1 -p 5201
+```
+
+PC:
+```
+./rx_upper.py -i 10.0.0.1 -p 5201
+```
+
 ## Run Bitcoin FIBRE
 
 Bitcoin Fibre uses the same `bitcoin.conf` configuration file as Bitcoin Core.
