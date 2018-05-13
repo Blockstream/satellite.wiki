@@ -34,3 +34,6 @@ This will essentially do the following two steps:
     `GnuradioConfig.cmake` or `gnuradio-config.cmake` files were not found, make
     sure to install the `gnuradio-devel` or `gnuradio-dev` package.
 
+Further issues are listed at the
+[[Frequent Issues and Questions page|Frequent-Issues-and-Questions]].
+
