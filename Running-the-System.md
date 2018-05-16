@@ -47,11 +47,14 @@ correct up to an error of approximately `+- 150` kHz.
 
 However, depending on the quality of your LNB, it is possible that the error
 exceeds the correctable range. In this case, you should run the receiver in
-**scan mode**. This will first sweep a wider range of frequencies and then pick
-a suitable frequency to start receiving on. By default, this procedure takes 3
-minutes during the receiver startup and sweeps a range of approximately `3` MHz
-around the nominal frequency. To do that, use the `-s` flag in either the
-`rx_gui.py` or `rx.py` application:
+**scan mode**. This will sweep a wider range of frequencies and stop as soon as
+the Blockstream Satellite signal is found. By default, this procedure can take
+up to roughly 3 minutes, but will likely complete earlier, depending on the
+magnitude of the frequency error introduced by your hardware. Also, by default
+it sweeps a range of approximately `3` MHz around the nominal frequency.
+
+To run in scan mode, use the `-s` flag in either the `rx_gui.py`, `rx.py` or
+`rx_lower.py` (see below) application:
 
 ```
 ./rx.py -f 1276150000 -s
