@@ -43,15 +43,16 @@ corresponds to the nominal (the ideal) frequency for your receiver. However, in
 practice, the LNB deviates and does not place the satellite signal in this exact
 frequency. This behavior is perfectly acceptable and is solved by the frequency
 correction algorithm that runs in the Blockstream Satellite receiver, which can
-correct up to an error of approximately `+- 150` kHz.
+correct up to an error of approximately `+- 200` kHz.
 
 However, depending on the quality of your LNB, it is possible that the error
-exceeds the correctable range. In this case, you should run the receiver in
-**scan mode**. This will sweep a wider range of frequencies and stop as soon as
-the Blockstream Satellite signal is found. By default, this procedure can take
-up to roughly 3 minutes, but will likely complete earlier, depending on the
-magnitude of the frequency error introduced by your hardware. Also, by default
-it sweeps a range of approximately `3` MHz around the nominal frequency.
+exceeds the correctable range. In this case, in order to find the satellite
+signal during the receiver initialization, you should run in **scan mode**. This
+will sweep a wider range of frequencies and stop as soon as the Blockstream
+Satellite signal is found. By default, this procedure can take up to a bit more
+than a minute, but will likely complete earlier, depending on the magnitude of
+the frequency error introduced by your hardware. Also, by default it sweeps a
+range of approximately `3.5` MHz around the nominal frequency.
 
 To run in scan mode, use the `-s` flag in either the `rx_gui.py`, `rx.py` or
 `rx_lower.py` (see below) application:
@@ -60,17 +61,17 @@ To run in scan mode, use the `-s` flag in either the `rx_gui.py`, `rx.py` or
 ./rx.py -f 1276150000 -s
 ```
 
-If the specs of your LNB guarantee an error/stability that is less than `+- 1.5
+If the specs of your LNB guarantee an error/stability that is less than `+- 1.75
 MHz` (check the specification for “Stability” or “L.O. Stability”), then you can
 configure a narrower search range to ensure a faster scan. For example:
 
 ```
-./rx.py -f 1276150000 -s -n 10
+./rx.py -f 1276150000 -s -n 4
 ```
 
 Argument `-n` above determines the number of scan iterations. In this case, it
-is reduced from 20 (default value) to 10, so that a range of approximately `1.5`
-MHz (`+- 0.75` Mhz) is scanned.
+is reduced from 8 (default value) to 4, so that a range of approximately `1.75`
+MHz (`+- 0.875` Mhz) is scanned.
 
 For more options, check the help:
 
