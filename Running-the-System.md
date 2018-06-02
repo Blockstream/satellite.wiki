@@ -114,7 +114,7 @@ Then, in the PC, run:
 ./rx_upper -i [Server IP] -p [Server Port]
 ```
 where `[Server IP]` and `[Server Port]` are the ones that were used for the
-`rx_lower` application (the TCP server).
+`rx_lower` application (i.e. the TCP server address/port).
 
 **NOTE**:
 > 1. The upper Rx behaves as client to the TCP server opened in the lower Rx.
@@ -131,6 +131,22 @@ Raspberry PI:
 PC:
 ```
 ./rx_upper.py -i 10.0.0.1 -p 5201
+```
+
+**GUI Mode:**
+
+There are also Rx Lower and Rx Upper applications featuring a real-time GUI for
+debugging and monitoring. These are named with `_gui.py` suffix. Following the
+above example, the GUI applications would be launched similarly by:
+
+Raspberry PI:
+```
+./rx_lower_gui.py -f 1276150000 -i 10.0.0.1 -p 5201
+```
+
+PC:
+```
+./rx_upper_gui.py -i 10.0.0.1 -p 5201
 ```
 
 ## Run Bitcoin FIBRE
