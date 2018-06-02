@@ -97,25 +97,21 @@ your antenna is well positioned.
 Frequency synchronization is an essential step for the operation of your
 receiver. The essence of the problem is that when two devices attempt to
 transmit or receive at a given frequency, each one will do so with a different
-error (due to hardware properties). Hence, a receiver needs to estimate its
-frequency difference relative to the transmitter and correct this error when
-attempting to decode the incoming signal.
+frequency error given by hardware properties. Hence, a receiver needs to
+estimate its frequency difference relative to the transmitter and correct this
+error when attempting to decode the incoming signal.
 
-In this GUI page, you can see the spectrum of the receive signal before and
-after the frequency correction. You should expect the corrected version (in red
-below) to be better centralized around the origin (0 Hz). For your reference,
-the amount (in Hz) by which the incoming signal is being corrected in frequency
-can be seen within the "Coarse Freq. Offset Estimation Plot".
+In this GUI page, the upper plot shows the spectrum of the receive signal before
+and after the frequency correction. You should expect the corrected version (in
+red below) to be better centralized around the origin (0 Hz). For your
+reference, the amount (in Hz) by which the incoming signal is being corrected in
+frequency can be seen within the "Freq. Offset Estimation" plot, at the bottom
+left corner. Also, the history of estimations taken in the course of the
+previous 60 seconds is presented in the bottom right plot. The following
+animated GIF presents an example result, where an offset of `-110 kHz` is
+corrected during the receiver initialization.
 
-Lastly, the frequency offset estimation can also be debugged. The offset value
-originates from a mathematical operation whose result is shown in the bottom
-right corner plot (labeled "Freq. Offset Estimation FFT"). In a nutshell, the
-resulting estimation corresponds to the index where a peak value can be observed
-in this plot. During normal operation, you should expect to see a prominent peak
-somewhere, depending on the frequency error presented by your hardware at any
-given moment. The following animated GIF presents an example result:
-
-![Freq. Sync Page](img/freq_sync_page.gif)
+![Freq. Sync Page](img/freq_sync_page_fll.gif)
 
 [[Back]](#toc)
 
@@ -147,13 +143,13 @@ An example is provided below:
 If you've just read about and observed the results in the "Timing
 Synchronization" page, you may be amazed to notice that the "Phase
 Synchronization" step has just solved the problem! The rotating constellations
-are now static. In fact, phase synchronization is the process by which a
+are now "static". In fact, phase synchronization is the process by which a
 receiver tracks the phase error (the angle) between the incoming symbols (dots
 in the plot) and the expected constellation points (the transmitted
 symbols). Every time this error starts building up, the receiver recognises it
 by means of estimation and attempts to correct it. When this task is being
 accomplished successfully, you can expect the two plots at the bottom to be
-showing static clouds of points around the constellation symbols.
+showing approximately static clouds of points around the constellation symbols.
 
 ![Phase Sync Page](img/phase_sync_page.gif)
 
@@ -162,9 +158,9 @@ showing static clouds of points around the constellation symbols.
 ## <a name="demod"></a> 6. Demodulation
 
 The demodulation page plots the information being decoded in the receiver. It
-presents plots both for the stream of bits and for the corresponding stream of
-bytes. You should expect bits and bytes moving around once your receiver is
-properly set-up and receiving data from the Blockstream Satellite network.
+presents both the stream of bits and the corresponding stream of bytes. You
+should expect bits and bytes moving around once your receiver is properly set-up
+and receiving data from the Blockstream Satellite network.
 
 ![Phase Sync Page](img/demodulation_page.gif)
 
@@ -179,8 +175,8 @@ representation that is adopted for the samples. Also, it ensures that numbers
 being processed by the subsequent blocks of the receiver processing chain (after
 the AGC) are not overflowing and neither underflowing.
 
-You should expect a small difference between the input and output spectra of the
-AGC. Refer to the following example:
+You should expect a visible difference between the input and output spectra of
+the AGC. Refer to the following example:
 
 ![Auto. Gain Control Page](img/agc_page.gif)
 
