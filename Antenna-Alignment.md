@@ -213,18 +213,6 @@ pattern that follows:
 --------------------------------------------------------------------------------
 ```
 
-**Frequency still not corrected?**
-
-> Within the same GUI page (Freq Sync) check if the plot labeled "Freq. Offset
-> Estimation FFT" shows a peak somewhere, as in the screenshot that follows. It
-> has to have a peak, because the coarse frequency offset estimation (shown at
-> the bottom left plot) comes from the location of the peak. If a prominent peak
-> is not observed there, try gentle changes within your antenna's azimuth or
-> elevation. Do so very slowly, as the results in this plot take effect after a
-> few seconds of averaging.
-
-![Coarse Frequency Correction FFT](img/frequency_correction_fft_peak.png?raw=true "Frequency Correction FFT")
-
 4. Once you have located the signal and frequency correction is operating
    successfully, switch to the `Frame Sync` tab in the GUI. In particular,
    observe the plot entitled **"Frame Timing Metric"**. You should expect to see
