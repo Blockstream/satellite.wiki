@@ -1,4 +1,4 @@
-The graphical user interface (GUI) launched by the `rx_gui.py` script is meant
+The graphical user interface (GUI) launched by the `bs-rx-gui` script is meant
 to be used for monitoring and debugging. It has been developed with the goal of
 providing comprehensive insights about the performance of your Blockstream
 Satellite receiver and to facilitate identification of any eventual problems in

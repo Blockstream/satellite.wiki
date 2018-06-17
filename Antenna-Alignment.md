@@ -134,7 +134,7 @@ sat_freq - lnb_freq = freq_param
 Change to the root directory and run:
 
 ```
-./rx_gui.py -f [freq_in_hz] -g [gain]
+bs-rx-gui -f [freq_in_hz] -g [gain]
 ```
 
 <a name="rx_parameters"></a> **Parameters:**
@@ -150,7 +150,7 @@ later.
 **Example:**
 
 ```
-./rx_gui.py -f 1276150000 -g 40
+bs-rx-gui -f 1276150000 -g 40
 ```
 
 ### Possible Issues
@@ -164,7 +164,7 @@ location of `gr-framers` and `gr-mods`. Usually
 
 ## 6. Search for Blockstream Satellite Signal
 
-1. After running `rx_gui.py` according to the above guidelines, click on the
+1. After running `bs-rx-gui` according to the above guidelines, click on the
    `Freq. Sync` tab in the GUI.
 
 2. Keep the elevation angle fixed and very slowly move the antenna side to side
@@ -298,10 +298,10 @@ improves, for example:
 
 ```
 # Attempt 1
-./rx_gui.py --freq 1276150000 --gain 35
+bs-rx-gui --freq 1276150000 --gain 35
 
 # Attempt 2
-./rx_gui.py --freq 1276150000 --gain 45
+bs-rx-gui --freq 1276150000 --gain 45
 ```
 
 **NOTE:**
@@ -316,8 +316,8 @@ Bitcoin FIBRE application receiving data via the Blockstream Satellite Network.
 
 For your satellite receiver, you have two options now:
 
-1. Continue running in GUI mode, namely the above `rx_gui.py` application
-2. Run the lean non-GUI receiver application, that is `rx.py`.
+1. Continue running in GUI mode, namely the above `bs-rx-gui` application
+2. Run the lean non-GUI receiver application, that is `bs-rx`.
 
 See the [[Running the System|Running-The-System]] guide.
 

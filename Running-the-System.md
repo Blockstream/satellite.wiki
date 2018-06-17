@@ -7,7 +7,7 @@ applications, either the one that launches a graphical user interface
 ### GUI Mode
 
 ```
-./rx_gui.py -f [freq_in_hz]
+bs-rx-gui -f [freq_in_hz]
 ```
 
 `freq_in_hz` is the frequency parameter, **specified in units of Hz**..
@@ -19,21 +19,21 @@ for the computation of the frequency parameter.
 **Example:**
 
 ```
-./rx_gui.py -f 1276150000
+bs-rx-gui -f 1276150000
 ```
 
 You can see a full list of optional parameter using the help:
 ```
-./rx_gui.py -h
+bs-rx-gui -h
 ```
 
 ### Non-GUI Mode
 
 You can also run a lighter receiver that does not provide any GUI (only console
-logs). This aplication is named `rx.py`. Run it similarly by:
+logs). This aplication is named `bs-rx`. Run it similarly by:
 
 ```
-./rx.py -f [freq_in_hz]
+bs-rx -f [freq_in_hz]
 ```
 
 ## <a name="scan_mode"></a> Frequency Scan Mode
@@ -54,11 +54,11 @@ than a minute, but will likely complete earlier, depending on the magnitude of
 the frequency error introduced by your hardware. Also, by default it sweeps a
 range of approximately `3.5` MHz around the nominal frequency.
 
-To run in scan mode, use the `-s` flag in either the `rx_gui.py`, `rx.py` or
-`rx_lower.py` (see below) application:
+To run in scan mode, use the `-s` flag in either the `bs-rx-gui`, `bs-rx` or
+`bs-rx-lower` (see below) application:
 
 ```
-./rx.py -f 1276150000 -s
+bs-rx -f 1276150000 -s
 ```
 
 If the specs of your LNB guarantee an error/stability that is less than `+- 1.75
@@ -66,7 +66,7 @@ MHz` (check the specification for “Stability” or “L.O. Stability”), then
 configure a narrower search range to ensure a faster scan. For example:
 
 ```
-./rx.py -f 1276150000 -s -n 4
+bs-rx -f 1276150000 -s -n 4
 ```
 
 Argument `-n` above determines the number of scan iterations. In this case, it
@@ -76,7 +76,7 @@ MHz (`+- 0.875` Mhz) is scanned.
 For more options, check the help:
 
 ```
-./rx.py -h
+bs-rx -h
 ```
 
 ## <a name="split_mode"></a> Split Receiver Mode (Using Raspberry Pi)
@@ -97,24 +97,24 @@ communicate with each other via TCP.
 
 To use this setup, first, in the Raspberry Pi, run:
 ```
-./rx_lower -f [freq_in_hz] -i [IP] -p [Port]
+bs-rx-lower -f [freq_in_hz] -i [IP] -p [Port]
 ```
 where `[ip]` should be set to the IP address of the local (Raspberry Pi's)
 network interface and port is the TCP port to be used.
 
 **NOTE**:
 
-> 1. The `rx_lower` application behaves as TCP server, so it should be executed
-> first.
+> 1. The `bs-rx-lower` application behaves as TCP server, so it should be
+> executed first.
 > 2. In case multiple network interfaces are used in the Raspberry, make sure to
 > use the IP address of the interface that is in the same network of the PC.
 
 Then, in the PC, run:
 ```
-./rx_upper -i [Server IP] -p [Server Port]
+bs-rx-upper -i [Server IP] -p [Server Port]
 ```
 where `[Server IP]` and `[Server Port]` are the ones that were used for the
-`rx_lower` application (i.e. the TCP server address/port).
+`bs-rx-lower` application (i.e. the TCP server address/port).
 
 **NOTE**:
 > 1. The upper Rx behaves as client to the TCP server opened in the lower Rx.
@@ -125,28 +125,28 @@ where `[Server IP]` and `[Server Port]` are the ones that were used for the
 
 Raspberry PI:
 ```
-./rx_lower.py -f 1276150000 -i 10.0.0.1 -p 5201
+bs-rx-lower -f 1276150000 -i 10.0.0.1 -p 5201
 ```
 
 PC:
 ```
-./rx_upper.py -i 10.0.0.1 -p 5201
+bs-rx-upper -i 10.0.0.1 -p 5201
 ```
 
 **GUI Mode:**
 
 There are also Rx Lower and Rx Upper applications featuring a real-time GUI for
-debugging and monitoring. These are named with `_gui.py` suffix. Following the
+debugging and monitoring. These are named with `-gui` suffix. Following the
 above example, the GUI applications would be launched similarly by:
 
 Raspberry PI:
 ```
-./rx_lower_gui.py -f 1276150000 -i 10.0.0.1 -p 5201
+bs-rx-lower-gui -f 1276150000 -i 10.0.0.1 -p 5201
 ```
 
 PC:
 ```
-./rx_upper_gui.py -i 10.0.0.1 -p 5201
+bs-rx-upper-gui -i 10.0.0.1 -p 5201
 ```
 
 ## Run Bitcoin FIBRE

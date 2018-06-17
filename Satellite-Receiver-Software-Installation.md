@@ -4,14 +4,17 @@ root folder of the repository, run:
 
 ```
 make
+sudo make install
 ```
 
-This will essentially do the following two steps:
+This will essentially do the following steps:
 
 1. Clone and install the GNU Radio modules from the
    [`gr-framers`](https://github.com/gr-vt/gr-framers) project.
 
-2. Install the Blockstream GNU Radio modules.
+2. Build the Blockstream GNU Radio modules.
+
+3. Install the Blockstream Satellite receiver applications.
 
 ## Possible Issues:
 
