@@ -1,20 +1,19 @@
-After building and installing GNU Radio and OsmoSDR, the next step is to compile
-the blocks that compose the Blockstream Satellite receiver. To do so, at the
-root folder of the repository, run:
+After installing GNU Radio and OsmoSDR, the next step is to build and install
+the building blocks of the Blockstream Satellite receiver. To do so, at the root
+folder of the repository, run:
 
 ```
-make
-sudo make install
+$ make framers
+$ sudo make install-framers
+$ make mods
+$ sudo make install-mods
 ```
 
-This will essentially do the following steps:
-
-1. Clone and install the GNU Radio modules from the
-   [`gr-framers`](https://github.com/gr-vt/gr-framers) project.
-
-2. Build the Blockstream GNU Radio modules.
-
-3. Install the Blockstream Satellite receiver applications.
+Subsequently, build and install the Blockstream Satellite receiver applications:
+```
+$ make
+$ sudo make install
+```
 
 ## Possible Issues:
 
