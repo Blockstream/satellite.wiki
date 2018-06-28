@@ -4,13 +4,13 @@ requirements, installation and configuration.
 
 Please refer to the instructions given for each of the following steps:
 
-1. Coverage
+1. Satellite Coverage
     1. **[[About|Coverage-Area]]**
-2. Requirements
+2. Hardware Requirements
     1. **[[Get the hardware|Hardware-Requirements]]**
-    2. **[[Install the required softwares|Software-Requirements]]**
-3. Installation
-    1. **[[Installing the Blockstream Satellite receiver|Satellite-Receiver-Software-Installation]]**
+3. Software Build and Installation
+    1. **[[Software dependencies|Software-Requirements]]**
+    2. **[[Blockstream Satellite receiver|Satellite-Receiver-Software-Installation]]**
 4. Antenna set-up
     1. **[[Align your antenna dish|Antenna-Alignment]]**
 5. Run

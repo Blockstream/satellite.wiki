@@ -1,3 +1,5 @@
+## Build from Source and Install
+
 After installing GNU Radio and OsmoSDR, the next step is to build and install
 the building blocks of the Blockstream Satellite receiver. To do so, at the root
 folder of the repository, run:
@@ -15,7 +17,7 @@ $ make
 $ sudo make install
 ```
 
-## Possible Issues:
+### Possible Issues:
 
 1. Path for Python modules
 
@@ -39,3 +41,10 @@ $ sudo make install
 Further issues are listed at the
 [[Frequent Issues and Questions page|Frequent-Issues-and-Questions]].
 
+## Blockstream Satellite ISO
+
+As mentioned in the previous page, instead of building and installing the
+software yourself you can download a ready-to-use Fedora 27 ISO image with
+Blockstream Satellite receiver installed:
+
+[Blockstream Satellite ISO Image](https://my.pcloud.com/publink/show?code=XZQyrf7ZNmuHB65tbM8s83yAjF47i8tofrIy)

@@ -6,6 +6,16 @@ Three software components are needed to utilize Blockstream Satellite:
 >
 >gr-osmosdr: https://github.com/osmocom/gr-osmosdr
 
+This section describes how to download their binary packages or how to
+optionally build these from source using the so-called PyBOMBS approach.
+
+Alternatively, there is a ready-to-use Fedora 27 ISO image with all software
+dependencies and Blockstream Satellite receiver installed. You can download it
+in the link below and skip the software installation steps presented in the
+sequel if you choose to use the image.
+
+[Blockstream Satellite ISO Image](https://my.pcloud.com/publink/show?code=XZQyrf7ZNmuHB65tbM8s83yAjF47i8tofrIy)
+
 # GNU Radio and OsmoSDR Installation
 
 The two easiest options to install GNU Radio and OsmoSDR are either to

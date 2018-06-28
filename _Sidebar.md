@@ -4,12 +4,13 @@
 ### Coverage
 **[[About|Coverage-Area]]**
 
-### Requirements
+### Hardware Requirements
 **[[Hardware|Hardware-Requirements]]**
 
-**[[Software|Software-Requirements]]**
+### Software Build/Installation
 
-### Installation
+**[[Software dependencies|Software-Requirements]]**
+
 **[[Satellite receiver installation|Satellite-Receiver-Software-Installation]]**
 
 ### Antenna set-up
