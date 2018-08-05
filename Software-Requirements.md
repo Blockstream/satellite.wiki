@@ -44,10 +44,14 @@ dnf install gnuradio-3.7.11* gr-osmosdr
 yum install gnuradio-3.7.11* gr-osmosdr
 ```
 
-**NOTE:** It is possible that you will also need to install the
-development package. For example, on Fedora:
+**NOTE:** For some distributions, you will also need to install the
+GNU Radio development package. For example:
 ```
+# On Fedora
 dnf install gnuradio-devel
+
+# On RHEL/CentOS
+yum install gnuradio-devel
 ```
 
 ## Using PyBOMBS
