@@ -67,6 +67,31 @@
     If `rtlsdr_source.xml` exists and a `grc.conf` points to its path, ensure
     that your GNU Radio Companion instance is loading this `grc.conf`.
 
+4. Error during build *No rule to make target `swig/framers_swig.py`*:
+
+    The complete error message is: `No rule to make target
+    'swig/framers_swig.py', needed by 'swig/framers_swig.pyc'. Stop`.
+    This refers to the `framers_swig.pyc` file, which is built and
+    installed by `make framers; make install framers`. If you are
+    seeing this error and you can confirm that the referred file
+    exists within your Python `site-packages` or `dist-packages`
+    folder (depending on distro), try building the Rx applications
+    using parallel recipe execution, that is, using for example:
+
+    ```
+    make -j4
+    ```
+
+5. "CppUnit" required to compile mods
+
+    Install the development CppUnit library. For example, on CentOS,
+    run:
+
+    ```
+    sudo yum install cppunit-devel
+    ```
+
+
 ### Receiver Execution
 
 1. Permission to access the RTL-SDR dongle
