@@ -91,6 +91,41 @@
     sudo yum install cppunit-devel
     ```
 
+6. Error `‘list’ object has no attribute ‘get’` on headless CentOS build.
+
+    The build of the Rx applications (launched by `make`) relies on
+    the GNU Radio Companion Compiler ("grcc") tool, which in turn
+    requires a display server. To overcome this on a headless
+    environment, you can build using X virtual framebuffer (Xvfb).
+
+    On CentOS, you can install Xvfb using:
+    ```
+    sudo yum install xorg-x11-server-Xvfba
+    ```
+
+    Then, run "make" from inside a virtual window server using:
+    ```
+    xvfb-run make
+    ```
+
+    Furthermore, note that, in a headless environment, it is possible
+    that your GNU Radio installation does not include
+    [QT GUI](https://www.gnuradio.org/doc/doxygen/page_qtgui.html). You
+    can double check that by launching an interactive Python shell and
+    trying to import QT GUI:
+    ```
+    from gnuradio import qtgui
+    ```
+
+    If the above does not work, meaning you don't have QT GUI
+    installed, the above build using `make` is still prone to
+    failure. This is because the GUI-based Rx applications rely on QT
+    GUI and the "grcc" tool attempts to find the GUI blocks during
+    build. However, note that you can still build solely the non-GUI
+    Rx applications. You can do so using:
+    ```
+    xvfb-run make GUI=0
+    ```
 
 ### Receiver Execution
 
