@@ -77,8 +77,8 @@ antenna alignment, you will need:
 
 **NOTE:** This process is more easily performed with a laptop than can be
 watched while moving the antenna. If you are not able to have a computer at the
-antenna, you’ll need two people: one to move the antenna and one to monitor the
-laptop.
+antenna site, you’ll need two people: one to move the antenna and one to monitor
+the laptop.
 
 ## 4. Connect the Equipment
 
@@ -131,7 +131,9 @@ sat_freq - lnb_freq = freq_param
 
 ### Run the Receiver application (GUI mode)
 
-Change to the root directory and run:
+Assuming you have built and installed the receiver as described in the
+**[[installation section|Satellite-Receiver-Software-Installation]]**, now you
+can run:
 
 ```
 bs-rx-gui -f [freq_in_hz] -g [gain]
@@ -162,7 +164,7 @@ location of `gr-framers` and `gr-mods`. Usually
 - Ensure your `LD_LIBRARY_PATH` environment variable is set. Typically
 `/usr/local/lib64`
 
-## 6. Search for Blockstream Satellite Signal
+## 6. Search for the Blockstream Satellite Signal
 
 1. After running `bs-rx-gui` according to the above guidelines, click on the
    `Freq. Sync` tab in the GUI.
