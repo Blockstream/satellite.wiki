@@ -175,11 +175,11 @@ location of `gr-framers` and `gr-mods`. Usually
 
 ![Spectrum Found](img/spectrum_found.png?raw=true "Spectrum Found")
 
-Notice in the spectrum plot (red curve at the top) that some energy is appearing
-within the range of frequencies that is under observation. Ideally you would see
-the prominent energy as a flat level spanning a frequency band (in the
-horizontal axis) of approximately 200 kHz, which corresponds to Blockstream
-Satellite's system bandwidth.
+Notice in the spectrum plot that some energy is appearing within the range of
+frequencies that is under observation. Ideally you would see the prominent
+energy as a flat level spanning a frequency band (in the horizontal axis) of
+approximately 200 kHz, which corresponds to Blockstream Satellite's system
+bandwidth.
 
 **Still not found?** Try adjusting the elevation.
 
@@ -196,24 +196,26 @@ Satellite's system bandwidth.
 >tens of thousands of kilometers over the 36,000 kilometers to geosynchronous
 >orbit.
 
-3. Once the satellite signal energy is observed in the spectrum as above, let
-   the receiver operate for a few seconds until the spectrum plot turns into
-   something like the following:
+3. Once the satellite signal is observed by the receiver, the latter applies a
+   coarse frequency correction to center the signal energy around the nominal
+   frequency. In the spectrum plot, this translates into the spectrum being
+   centralized (around 0 Hz):
 
 ![Coarse Frequency Correction](img/spectrum_found_freq_corrected.png?raw=true "Coarse Frequency Correction")
 
-The above result is achieved when the frequency correction module in the
-receiver successfully accomplishes its task of removing most of the frequency
-error. If you observe carefully, you can see that the spectrum after correction
-(red curve) is now reasonably well centralized. You can also get this
-information from the console logs, which will display a message following the
-pattern that follows:
+You can also get frequency correction information from the console logs, which
+will display a message following the pattern that follows:
 
 ```
 --------------------------------------------------------------------------------
 [Timestamp] Carrier Frequency Offset: xxx kHz (CORRECTED)
 --------------------------------------------------------------------------------
 ```
+
+Furthermore, the history of carrier frequency offset estimations carried by the
+receiver can be seen in the bottom right plot (updated once a minute):
+
+![Frequency Offset Estimation History](img/freq_est_history.png?raw=true "Frequency Offset Estimation History")
 
 4. Once you have located the signal and frequency correction is operating
    successfully, switch to the `Frame Sync` tab in the GUI. In particular,
