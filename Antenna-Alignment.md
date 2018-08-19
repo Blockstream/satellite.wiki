@@ -208,11 +208,6 @@ will display a message following the pattern that follows:
 --------------------------------------------------------------------------------
 ```
 
-Furthermore, the history of carrier frequency offset estimations carried by the
-receiver can be seen in the bottom right plot (updated once a minute):
-
-![Frequency Offset Estimation History](img/freq_est_history.png?raw=true "Frequency Offset Estimation History")
-
 4. Once you have located the signal and frequency correction is operating
    successfully, switch to the `Frame Sync` tab in the GUI. In particular,
    observe the plot entitled **"Frame Timing Metric"**. You should expect to see
