@@ -91,16 +91,12 @@ SDR interface. Permanent damage may occur to your SDR and/or your computer.
 2. Connect the **powered** port of the LNB power supply to the LNB using coaxial
 cable.
 
-Once you have your azimuth, elevation and polarization skew, you can place your
-antenna in the approximate position. You’ll need to use a computer and your SDR
-to identify the optimal position for your antenna.
+3. Turn the LNB power supply on.
 
 ## 5. Run the Blockstream Satellite Receiver
 
-Once the RTL-SDR is connected to the LNB power supply and the powered output of
-the LNB power supply is connected to the LNB, you are ready to run the
-receiver. The only missing step is to compute the frequency parameter to be
-passed as argument to the receiver application.
+You are almost ready to run the receiver. The only missing step is to compute
+the frequency to be passed as argument to the receiver application.
 
 ### <a name="freq_param"></a> Compute the frequency parameter
 
