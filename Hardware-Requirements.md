@@ -66,7 +66,7 @@ Ku band LNBs are linearly polarized, some popular satellite TV services use
 circular polarization. A circularly polarized LNB will NOT work with Blockstream
 Satellite.
 
-If an LNB is described to feature horizontal or vertical polarization, than it
+If an LNB is described to feature horizontal or vertical polarization, then it
 is linear. In contrast, if an LNB is described as Right Hand or Left Hand, then
 it is circular and will NOT work with Blockstream Satellite.
 
@@ -81,7 +81,7 @@ will need to run the system in **Scan Mode**, as described in
 
 ## <a name="power"></a>  3. LNB Power Supply
 
-Most LNBs require anywhere from 13 vdc to 30 vdc to be injected on its coaxial
+Most LNBs require anywhere from 13 VDC to 30 VDC to be injected on its coaxial
 port. Since this is a common requirement, many power injectors exist for this
 purpose.
 

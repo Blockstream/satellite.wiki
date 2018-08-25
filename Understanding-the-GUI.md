@@ -57,22 +57,22 @@ values are always preferable.
 ## <a name="frame"></a> 2. Frame Synchronization
 
 Frame synchronization consists in the process of finding the boundaries of the
-transmitted frames within an incoming signal. The incoming signal arrives as
+transmitted frames within the received signal. The incoming signal arrives as
 continuous radio waves, which are then sampled by your receiver and turned into
 a sequence of samples (numbers). The receiver software, then, has to interpret
 these numbers and be able to identify where in the sequence lies the start of
 each frame transmitted by the Blockstream Satellite network.
 
-This GUI page shows three useful plots. First of all, the one labeled as
-"Preamble Matched Filter Output" (also known as PMF output) corresponds to a
-mathematical operation that ideally results in a prominent peak whenever the
-start of a frame is being processed. This operation is carried in the complex
-domain, so that the result is composed by real and imaginary parts. You can
-expect to see a peak in any of these components, as well as with any sign (a
-negative peak is perfectly acceptable). What really matters is that your antenna
-is positioned such that the referred peaks ultimately appear. If no peak is
-being observed, it means your receiver is not being able to identify any frame
-within the incoming signal.
+This GUI page shows three useful plots. First, the one labeled as "Preamble
+Matched Filter Output" (also known as PMF output) corresponds to a mathematical
+operation that ideally results in a prominent peak whenever the start of a frame
+is being processed. This operation is carried in the complex domain, so that the
+result is composed by real and imaginary parts. You can expect to see a peak in
+any of these components, as well as with any sign (a negative peak is perfectly
+acceptable). What really matters is that your antenna is positioned such that
+the referred peaks ultimately appear. If no peak is being observed, it means
+your receiver is not being able to identify any frame within the incoming
+signal.
 
 Secondly, the plot labeled "Frame Timing Metric" (top right) is highly related
 to the PMF output, but with one subtle difference. The timing metric normalizes
@@ -119,11 +119,12 @@ corrected during the receiver initialization.
 
 When a transmitter attempts to send information through a digital communications
 system, at some point it maps a stream of bits into numbers that are widely
-known as "symbols", each carrying or more bits. The digital receiver, in turn,
-when acquiring the radio waves, first converts the analog signal to digital form
-by sampling the incoming signal. The result is a sequence of numbers. However,
-among this sequence of numbers, the receiver still needs to find where the
-transmitted symbols are (yes, receivers are not that simple).
+known as "symbols", each carrying one or more bits. The digital receiver, in
+turn, when acquiring the radio waves, first converts the analog signal to
+digital form by sampling the incoming signal, then attempts to recover the
+symbols. As explained earlier, the sampling operation results is a sequence of
+numbers. However, only a subset of these numbers actually represent the transmit
+symbols. The receiver needs to find where these symbols are.
 
 Generally, when this task is being successful, the result is that the symbols
 (dots in the following plot) lie within clear clouds around points known as
@@ -148,8 +149,8 @@ receiver tracks the phase error (the angle) between the incoming symbols (dots
 in the plot) and the expected constellation points (the transmitted
 symbols). Every time this error starts building up, the receiver recognises it
 by means of estimation and attempts to correct it. When this task is being
-accomplished successfully, you can expect the two plots at the bottom to be
-showing approximately static clouds of points around the constellation symbols.
+successful, you can expect the two plots at the bottom to be showing
+approximately static clouds of points around the constellation symbols.
 
 ![Phase Sync Page](img/phase_sync_page.gif)
 

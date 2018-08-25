@@ -1,16 +1,19 @@
 ## Run the Receiver
 
-First change to the root directory. Then run one of the two receiver
-applications, either the one that launches a graphical user interface
-(GUI) or the lighter terminal-only application.
+After installing the Blockstream Satellite receiver, a few receiver applications
+become available in the system. The two main applications are named `bs-rx-gui`
+and `bs-rx`. These run the full receiver, with and without the GUI,
+respectively. The other applications are explained later in this guide.
 
 ### GUI Mode
+
+In order to launch the receiver in GUI mode, run:
 
 ```
 bs-rx-gui -f [freq_in_hz]
 ```
 
-`freq_in_hz` is the frequency parameter, **specified in units of Hz**..
+`freq_in_hz` is the frequency parameter, **specified in units of Hz**.
 
 See the
 [[Antenna Alignment guide|Antenna-Alignment#5-run-the-blockstream-satellite-receiver]]
@@ -29,11 +32,17 @@ bs-rx-gui -h
 
 ### Non-GUI Mode
 
-You can also run a lighter receiver that does not provide any GUI (only console
-logs). This aplication is named `bs-rx`. Run it similarly by:
+In order to run the lighter receiver that does not provide any GUI (only console
+logs), execute:
 
 ```
 bs-rx -f [freq_in_hz]
+```
+
+**Example:**
+
+```
+bs-rx -f 1276150000
 ```
 
 ## <a name="scan_mode"></a> Frequency Scan Mode
@@ -69,9 +78,9 @@ configure a narrower search range to ensure a faster scan. For example:
 bs-rx -f 1276150000 -s -n 4
 ```
 
-Argument `-n` above determines the number of scan iterations. In this case, it
-is reduced from 8 (default value) to 4, so that a range of approximately `1.75`
-MHz (`+- 0.875` Mhz) is scanned.
+Argument `-n` above determines the number of scan iterations. In this
+case, it is reduced from 8 (default value) to 4, so that a range of
+approximately `1.75` MHz (`+- 0.875` MHz) is scanned.
 
 For more options, check the help:
 
@@ -93,7 +102,7 @@ In this mode, the receiver stack is split between the Raspberry Pi and the
 PC. The Raspberry Pi implements the lower part of the stack, namely the layer
 that is closer to the physical medium. The PC, then, implements the upper part
 of the stack and delivers the data to the Bitcoin FIBRE application. They
-communicate with each other via TCP.
+communicate to each other via TCP/IP.
 
 To use this setup, first, in the Raspberry Pi, run:
 ```

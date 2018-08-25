@@ -8,8 +8,8 @@ Before mounting your satellite dish, it is important to consider the antenna
 alignment angles required for your specific location of interest. To obtain
 these, first use the tool below, available within Blockstream's coverage page:
 
-http://blockstream.com/satellite/satellite (click on the satellite dish icon in
-the upper right).
+http://blockstream.com/satellite/satellite (click on the satellite dish icon
+above the upper right corner of the coverage map).
 
 After entering your address or latitude/longitude, this tool will give you three
 parameters, azimuth, elevation and polarization angles, explained next.
@@ -155,10 +155,10 @@ bs-rx-gui -f 1276150000 -g 40
 
 - Ensure that your `PYTHONPATH` environment variable is set to the installed
 location of `gr-framers` and `gr-mods`. Usually
-`/usr/local/lib64/python2.7/site-packages` on redhat/fedora or
+`/usr/local/lib64/python2.7/site-packages` on RedHat/Fedora or
 `/usr/local/lib64/python2.7/dist-packages` on Ubuntu.
 - Ensure your `LD_LIBRARY_PATH` environment variable is set. Typically
-`/usr/local/lib64`
+`/usr/local/lib64`.
 
 ## 6. Search for the Blockstream Satellite Signal
 
@@ -221,7 +221,7 @@ reliable.
 
 If a steady peak has indeed been achieved, it is very likely that your receiver
 has acquired the so-called "frame synchronization" state. Have a look at the
-logs in the terminal. You should see the following message printed:
+logs in the terminal. You should see the following message:
 
 ```
 ##########################################
@@ -290,7 +290,7 @@ bs-rx-gui --freq 1276150000 --gain 45
 **NOTE:**
 
 > The peaks in the Frame Sync page are highly dependent on the SNR level. If the
-> SNR is optimized, the peaks should be improved too. Double check that.
+> SNR is enhanced, the peaks should be improved too. Double check that.
 
 ## 7. Next Steps
 

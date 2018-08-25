@@ -23,7 +23,7 @@ $ sudo make install
 
    Ensure that your PYTHONPATH environment variable is set to the installed
    location of `gr-framers` and `gr-mods`. Usually
-   `/usr/local/lib64/python2.7/site-packages` on Red Hat/Fedora or
+   `/usr/local/lib64/python2.7/site-packages` on RedHat/Fedora or
    `/usr/local/lib64/python2.7/dist-packages` on Ubuntu.
 
 2. Path for shared libraries
