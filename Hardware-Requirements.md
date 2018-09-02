@@ -73,14 +73,36 @@ If an LNB is described to feature horizontal or vertical polarization, then it
 is linear. In contrast, if an LNB is described as Right Hand or Left Hand, then
 it is circular and will NOT work with Blockstream Satellite.
 
-### L.O. Stability
+### LO Stability
 
-Most LNBs will have a stability parameter referred to as either “Stability” or
-“L.O. Stability” measured in +/- XX kHz or MHz. A stability specification of `<=
-+/- 200 kHz` is preferable. However, if you would like (or you need) to use a
-less stable LNB, it can also be used. The difference is that, in this case, you
-will need to run the system in **Scan Mode**, as described in
+Most LNBs will have a local oscillator (LO) stability parameter referred to as
+“LO stability”, or metrics such as "LO accuracy" and "LO drift" (sometimes with
+"L.O." instead). These are normally specified in +/- XX Hz, kHz or MHz. A
+stability specification of `<= +/- 200 kHz` is preferable. However, if you would
+like (or you need) to use a less stable LNB, it can also be used. The difference
+is that, in this case, you will need to run the system in **Scan Mode**, as
+described in
 [[Running the system|Running-the-System#scan_mode]].
+
+An LNB that relies on a phase-locked loop (PLL) frequency reference is typically
+more accurate and stable. Hence, we advise to look for a PLL LNB, instead of a
+traditional dielectric oscillator (DRO) LNB.
+
+**Note on LNBF:**
+
+> The feedhorn is the horn antenna that attaches to the LNB. It collects the
+> signals reflected by the satellite dish and feeds them into the LNB, towards
+> the receiver. The acronym LNBF stands for "LNB with feedhorn" and refers to
+> the LNB that already contains an integrated feedhorn. This is the most typical
+> nowadays and, for this reason, often the term LNB already refers to LNBF
+> implicitly. For convenience, we advise to use an LNBF.
+
+**In Summary:**
+
+You are advised to use a Ku band PLL LNBF with linear polarization and LO
+stability ideally within `+- 200 kHz`. The LNB should be suitable for the
+frequency of the satellite covering your location and preferably not a Universal
+LNB.
 
 ## <a name="power"></a>  3. LNB Power Supply
 
