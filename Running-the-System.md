@@ -115,8 +115,8 @@ network interface and port is the TCP port to be used.
 
 > 1. The `bs-rx-lower` application behaves as TCP server, so it should be
 > executed first.
-> 2. In case multiple network interfaces are used in the Raspberry, make sure to
-> use the IP address of the interface that is in the same network of the PC.
+> 2. In case multiple network interfaces are used in the Raspberry Pi, make sure
+> to use the IP address of the interface that is in the same network of the PC.
 
 Then, in the PC, run:
 ```
