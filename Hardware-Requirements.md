@@ -51,13 +51,16 @@ operates from 10.7 GHz to 11.7 GHz would NOT work.
 
 **Note on “Universal” LNB:**
 
->A Universal LNB supports multiple frequency bands. However, it requires a 22
->kHz tone to be sent to the LNB in order to switch bands. If the default
->frequency band of a Universal LNB is the same band that works for your
->satellite, then such an LNB would be adequate for the setup. In contrast, an
->LNB that requires band switching to comply with the Blockstream Satellite
->frequency band would not be suitable for the setup described in this guide, as
->it would require an SDR with transmit capability to generate the 22 kHz tone.
+>A Universal LNB, also known as Universal Ku band LNB, is one that supports two
+>distinct frequency sub-bands within the Ku band, the so-called "low band" (10.7
+>to 11.7 GHz) and "high band" (11.7 to 12.75 GHz). This type of LNB can be used
+>in a Blockstream Satellite receiver setup, but one should first double check
+>the default band (low or high) that the LNB operates. This is because, in order
+>to switch the band that a Universal LNB operates, a 22 kHz tone must be sent to
+>it. However, the setup described in this guide does not have transmit
+>capabilities and, therefore, can not generate the 22 kHz tone. Consequently,
+>you should only use a Universal LNB if its default frequency band is already
+>the band that works for the satellite in your coverage area.
 
 ### Polarization
 
