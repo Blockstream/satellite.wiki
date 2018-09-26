@@ -143,22 +143,106 @@
     usermod -a -G rtlsdr your_user`
     ```
 
-2. ImportError: No module named xxx (for example "ImportError: No
-   module named framers")
+2. <a name="import_error"></a>ImportError: No module named xxx (for example
+   "ImportError: No module named framers")
 
-   Make sure that the `PYTHONPATH` environmental variable points to
-   where the modules are installed in your system. In the given
-   example, you can check running:
+   Make sure that the Blockstream Satellite receiver Python modules can be found
+   in your system. Assuming 64-bit systems, the default path will either be
+   `/usr/local/lib64/python2.7/site-packages` on RedHat/Fedora or
+   `/usr/local/lib/python2.7/dist-packages` on Ubuntu. Double check by looking
+   into one of these directories and searching for `framers` and `blockstream`
+   folders.
+
+   In case you can't find these folders, you can manually discover where the
+   modules are located. For example, by running:
 
    ```
    sudo find / -name *framers_swig.py*
    ```
 
-   If, for instance, you see that it is at
-   `/usr/local/lib64/python2.7/site-packages/framers/`, then your
-   PYTHONPATH must include `/usr/local/lib64/python2.7/site-packages`,
-   in which case you would:
+   If, for instance, you verify that the modules are indeed located at
+   `/usr/local/lib64/python2.7/site-packages/`, then Python must be able to find
+   modules in this path. You can check the directories on your Python path
+   (including default paths) by running:
+
+   ```
+   python -c "import sys; print '\n'.join(sys.path)"
+   ```
+
+   In case the directory of interest is not included in the list by default, you
+   can add it using the `PYTHONPATH` environmental variable. This variable holds
+   a colon-separated list of directories. In the given example, you would add
+   the directory by executing:
 
    ```
    export PYTHONPATH=/usr/local/lib64/python2.7/site-packages:$PYTHONPATH
    ```
+
+3. <a name="seg_fault"></a>Segmentation fault
+
+    If when running the receiver the program exits due to `segmentation fault`,
+    you can check whether this is related to the Blockstream Satellite GNU Radio
+    out-of-tree (OOT) modules. By OOT modules, we mean the `framers` and
+    `blockstream` modules, the former within the `gr-framers` folder and the
+    latter within the `gr-mods` folder of the root folder in this project. In
+    the sequel, we will take the `blockstream` module as reference in the
+    examples, but the same procedure applies to the `framers` module.
+
+    Before starting to debug, ensure that `ldconfig` is (or was) executed after
+    module installation. This step is automatically executed when running `sudo
+    make install-mods` or `sudo make install-framers`. Hence, it can be skipped
+    in case you installed the modules using the instructed "make install"
+    commands (check the install logs).
+
+    Next, you should verify that the "blockstream" (or "framers") module can be
+    successfully imported in Python. To do so, run:
+
+    ```
+    python2.7 -c "import blockstream"
+    ```
+
+    If nothing is printed, it means that the module can indeed be imported. The
+    segmentation fault is likely not related to this module, so try the same on
+    the other module ("framers"). In contrast, if you see segmentation fault, we
+    advise to debug shared libraries.
+
+    There are two things to verify regarding shared libraries: 1) that they can
+    be located and 2) that they can be correctly loaded. To double check that
+    the *blockstream* shared libraries can be found, you can inspect the `ldd`
+    output on the swig-generated shared library files. For example, assuming
+    that your library path is at `/usr/local/lib/python2.7/dist-packages`
+    (e.g. on Ubuntu), you can run:
+
+    ```
+    ldd /usr/local/lib/python2.7/dist-packages/blockstream/_blockstream_swig.so  | grep blockstream
+    ```
+
+    The above command should point to the shared library `.so` file. If,
+    instead, you see "not found", double check that the location of the module's
+    library is indeed being searched by the Linux program loader. First, check
+    the directories listed or included in `/etc/ld.so.conf`. If the directory of
+    interest is not in this list, you can include it by using the
+    `LD_LIBRARY_PATH` environmental variable. This variable is a colon-separated
+    set of directories, so that, for example, to add the path `/usr/local/lib`
+    you can run:
+
+    ```
+    export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+    ```
+
+    When the above `ldd` command already points to the shared library file, but
+    the `import blockstream` Python command still fails, then it is likely that
+    the problem is in the library itself. This can be inspected by looking at
+    the library loading logs. To do so, set the `LD_DEBUG` environmental
+    variable to `libs` and then attempt to import the module in Python. For
+    example, for the `blockstream` module, run:
+
+    ```
+    LD_DEBUG=libs python -c "import blockstream"
+    ```
+
+    Subsequently, check the occurrences of "blockstream" in the logs and check
+    whether they are error-free. If not, then there is probably a problem in the
+    source code. In this case, please feel free to raise an issue or contact us
+    directly.
+

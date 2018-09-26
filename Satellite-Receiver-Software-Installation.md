@@ -19,17 +19,20 @@ $ sudo make install
 
 ### Possible Issues:
 
-1. Path for Python modules
+1. `blockstream` or `framers` cannot be found ("ImportError")
 
-   Ensure that your PYTHONPATH environment variable is set to the installed
-   location of `gr-framers` and `gr-mods`. Usually
-   `/usr/local/lib64/python2.7/site-packages` on RedHat/Fedora or
-   `/usr/local/lib64/python2.7/dist-packages` on Ubuntu.
+   Ensure that Python can load modules from the location where `gr-framers` and
+   `gr-blockstream` were installed. See the information in
+   [[Import Error (FAQ page).|Frequent-Issues-and-Questions#import_error]]
 
-2. Path for shared libraries
+2. Segmentation fault
 
-   Ensure your `LD_LIBRARY_PATH` environment variable is set. Typically
-   `/usr/local/lib64`.
+   If running the system on a Red Hat-derived distributions, a quick test is to
+   set the `LD_LIBRARY_PATH` environment variable to include the
+   `/usr/local/lib` (or `/usr/local/lib64`) path. If this is not the case or if
+   this does not solve the segmentation fault, please refer to the debugging
+   information in
+   [[Segmentation Fault (FAQ page)|Frequent-Issues-and-Questions#seg_fault]].
 
 3. GNU Radio development package
 
