@@ -127,6 +127,25 @@
     xvfb-run make GUI=0
     ```
 
+7. Unable to locate gnuradio via `apt-get`
+
+    When trying to install `gnuradio` in Ubuntu via `apt-get`, you see:
+
+    ```
+    $ sudo apt-get install gnuradio
+    Reading package lists... Done
+    Building dependency tree
+    Reading state information... Done
+    E: Unable to locate package gnuradio
+    ```
+
+    This is likely because "Universe" Ubuntu repositories are disabled. Proceed
+    with the following steps:
+
+    1. Open "System Settings", then "Software & Updates".
+    2. Enable downloads from "Community-maintained free and open-source software (universe)".
+    3. Close and reload.
+
 ### Receiver Execution
 
 1. Permission to access the RTL-SDR dongle
