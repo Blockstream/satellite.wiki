@@ -1,8 +1,8 @@
-The graphical user interface (GUI) launched by the `bs-rx-gui` script is meant
-to be used for monitoring and debugging. It has been developed with the goal of
-providing comprehensive insights about the performance of your Blockstream
-Satellite receiver and to facilitate identification of any eventual problems in
-your setup.
+The graphical user interface (GUI) launched by the `blocksat-rx-gui` script is
+meant to be used for monitoring and debugging. It has been developed with the
+goal of providing comprehensive insights about the performance of your
+Blockstream Satellite receiver and to facilitate identification of any eventual
+problems in your setup.
 
 The following guide introduces the results that are expected in each of the GUI
 pages, as well as an overview of the underlying concepts. The information is

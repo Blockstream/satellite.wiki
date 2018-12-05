@@ -1,16 +1,17 @@
 ## Run the Receiver
 
 After installing the Blockstream Satellite receiver, a few receiver applications
-become available in the system. The two main applications are named `bs-rx-gui`
-and `bs-rx`. These run the full receiver, with and without the GUI,
-respectively. The other applications are explained later in this guide.
+become available in the system. The two main applications are named
+`blocksat-rx-gui` and `blocksat-rx`. These run the full receiver, with and
+without the GUI, respectively. The other applications are explained later in
+this guide.
 
 ### GUI Mode
 
 In order to launch the receiver in GUI mode, run:
 
 ```
-bs-rx-gui -f [freq_in_hz]
+blocksat-rx-gui -f [freq_in_hz]
 ```
 
 `freq_in_hz` is the frequency parameter, **specified in units of Hz**.
@@ -22,12 +23,12 @@ for the computation of the frequency parameter.
 **Example:**
 
 ```
-bs-rx-gui -f 1276150000
+blocksat-rx-gui -f 1276150000
 ```
 
 You can see a full list of optional parameter using the help:
 ```
-bs-rx-gui -h
+blocksat-rx-gui -h
 ```
 
 ### Non-GUI Mode
@@ -36,13 +37,13 @@ In order to run the lighter receiver that does not provide any GUI (only console
 logs), execute:
 
 ```
-bs-rx -f [freq_in_hz]
+blocksat-rx -f [freq_in_hz]
 ```
 
 **Example:**
 
 ```
-bs-rx -f 1276150000
+blocksat-rx -f 1276150000
 ```
 
 ## <a name="scan_mode"></a> Frequency Scan Mode
@@ -63,11 +64,11 @@ than a minute, but will likely complete earlier, depending on the magnitude of
 the frequency error introduced by your hardware. Also, by default it sweeps a
 range of approximately `3.5` MHz around the nominal frequency.
 
-To run in scan mode, use the `-s` flag in either the `bs-rx-gui`, `bs-rx` or
-`bs-rx-lower` (see below) application:
+To run in scan mode, use the `-s` flag in either the `blocksat-rx-gui`,
+`blocksat-rx` or `blocksat-rx-lower` (see below) application:
 
 ```
-bs-rx -f 1276150000 -s
+blocksat-rx -f 1276150000 -s
 ```
 
 If the specs of your LNB guarantee an error/stability that is less than `+- 1.75
@@ -75,7 +76,7 @@ MHz` (check the specification for “Stability” or “L.O. Stability”), then
 configure a narrower search range to ensure a faster scan. For example:
 
 ```
-bs-rx -f 1276150000 -s -n 4
+blocksat-rx -f 1276150000 -s -n 4
 ```
 
 Argument `-n` above determines the number of scan iterations. In this
@@ -85,7 +86,7 @@ approximately `1.75` MHz (`+- 0.875` MHz) is scanned.
 For more options, check the help:
 
 ```
-bs-rx -h
+blocksat-rx -h
 ```
 
 ## <a name="split_mode"></a> Split Receiver Mode (Using Raspberry Pi)
@@ -106,24 +107,24 @@ communicate to each other via TCP/IP.
 
 To use this setup, first, in the Raspberry Pi, run:
 ```
-bs-rx-lower -f [freq_in_hz] -i [IP] -p [Port]
+blocksat-rx-lower -f [freq_in_hz] -i [IP] -p [Port]
 ```
 where `[ip]` should be set to the IP address of the local (Raspberry Pi's)
 network interface and port is the TCP port to be used.
 
 **NOTE**:
 
-> 1. The `bs-rx-lower` application behaves as TCP server, so it should be
+> 1. The `blocksat-rx-lower` application behaves as TCP server, so it should be
 > executed first.
 > 2. In case multiple network interfaces are used in the Raspberry Pi, make sure
 > to use the IP address of the interface that is in the same network of the PC.
 
 Then, in the PC, run:
 ```
-bs-rx-upper -i [Server IP] -p [Server Port]
+blocksat-rx-upper -i [Server IP] -p [Server Port]
 ```
 where `[Server IP]` and `[Server Port]` are the ones that were used for the
-`bs-rx-lower` application (i.e. the TCP server address/port).
+`blocksat-rx-lower` application (i.e. the TCP server address/port).
 
 **NOTE**:
 > 1. The upper Rx behaves as client to the TCP server opened in the lower Rx.
@@ -134,12 +135,12 @@ where `[Server IP]` and `[Server Port]` are the ones that were used for the
 
 Raspberry PI:
 ```
-bs-rx-lower -f 1276150000 -i 10.0.0.1 -p 5201
+blocksat-rx-lower -f 1276150000 -i 10.0.0.1 -p 5201
 ```
 
 PC:
 ```
-bs-rx-upper -i 10.0.0.1 -p 5201
+blocksat-rx-upper -i 10.0.0.1 -p 5201
 ```
 
 **GUI Mode:**
@@ -150,12 +151,12 @@ above example, the GUI applications would be launched similarly by:
 
 Raspberry PI:
 ```
-bs-rx-lower-gui -f 1276150000 -i 10.0.0.1 -p 5201
+blocksat-rx-lower-gui -f 1276150000 -i 10.0.0.1 -p 5201
 ```
 
 PC:
 ```
-bs-rx-upper-gui -i 10.0.0.1 -p 5201
+blocksat-rx-upper-gui -i 10.0.0.1 -p 5201
 ```
 
 ## Run Bitcoin FIBRE
