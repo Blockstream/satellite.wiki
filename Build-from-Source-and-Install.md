@@ -51,8 +51,8 @@ folder of the `satellite` repository, run:
 ```
 $ make framers
 $ sudo make install-framers
-$ make mods
-$ sudo make install-mods
+$ make blocksat
+$ sudo make install-blocksat
 ```
 
 Subsequently, build and install the Blockstream Satellite receiver applications:

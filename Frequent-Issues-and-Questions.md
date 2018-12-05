@@ -15,8 +15,8 @@
     gnuradio-config.cmake`*.
 
     These tools are needed in order to build the modules that are used by the
-    receiver (at `satellite/gr-mods/`). The role of these scripts is thoroughly
-    described in the
+    receiver (at `satellite/gr-blocksat/`). The role of these scripts is
+    thoroughly described in the
     [GNU Radio wiki](https://wiki.gnuradio.org/index.php/OutOfTreeModulesConfig)
     . As explained there, these files are found in
     `$prefix/lib/cmake/gnuradio`, where `$prefix` is the path where GNU Radio is
@@ -82,7 +82,7 @@
     make -j4
     ```
 
-5. "CppUnit" required to compile mods
+5. "CppUnit" required to compile blocksat
 
     Install the development CppUnit library. For example, on CentOS,
     run:
@@ -203,15 +203,15 @@
     you can check whether this is related to the Blockstream Satellite GNU Radio
     out-of-tree (OOT) modules. By OOT modules, we mean the `framers` and
     `blockstream` modules, the former within the `gr-framers` folder and the
-    latter within the `gr-mods` folder of the root folder in this project. In
-    the sequel, we will take the `blockstream` module as reference in the
-    examples, but the same procedure applies to the `framers` module.
+    latter within the `gr-blocksat` folder of the root folder in this
+    project. In the sequel, we will take the `blockstream` module as reference
+    in the examples, but the same procedure applies to the `framers` module.
 
     Before starting to debug, ensure that `ldconfig` is (or was) executed after
     module installation. This step is automatically executed when running `sudo
-    make install-mods` or `sudo make install-framers`. Hence, it can be skipped
-    in case you installed the modules using the instructed "make install"
-    commands (check the install logs).
+    make install-blocksat` or `sudo make install-framers`. Hence, it can be
+    skipped in case you installed the modules using the instructed "make
+    install" commands (check the install logs).
 
     Next, you should verify that the "blockstream" (or "framers") module can be
     successfully imported in Python. To do so, run:
