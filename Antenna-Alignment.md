@@ -44,7 +44,11 @@ to that area of the sky.
 **NOTE:** There are many useful smartphone apps available for Android and iOS
 that will aid in pointing your antenna. Some even have augmented reality
 features that allow you to see the satellite in the sky so that you can ensure
-you have good line of sight.
+you have good line of sight. We advise to use such apps, as they can be quite
+helpful.
+
+**IMPORTANT:** If using a compass app on a smartphone, make sure to configure
+the app such that it displays "true north", instead of the "magnetic north".
 
 ## 2. Mount the Antenna
 
@@ -72,7 +76,11 @@ antenna alignment, you will need:
   Satellite Receiver installed.
 - LNB power supply with electricity to power it.
 - Coax cable to connect LNB to LNB power supply.
-- SMA to F connector cable to connect the SDR to the LNB power supply.
+- Cable/adapters to connect the SDR to the LNB power supply. If using an RTL-SDR
+that has SMA output and a power supply with F female connector in the input (the
+most typical case), use a cable that has SMA male on one end and F male on the
+other, or use a normal SMA cable (male on both ends) together with an SMA female
+to F male adapter.
 
 **NOTE:** This process is more easily performed with a laptop than can be
 watched while moving the antenna. If you are not able to have a computer at the
@@ -82,7 +90,7 @@ the laptop.
 ## 4. Connect the Equipment
 
 1. With power disconnected from the LNB power supply, connect the SDR to the
-**non-powered** port on the LNB power supply using the SMA to F connector cable.
+**non-powered** port on the LNB power supply.
 
 **IMPORTANT**: Do NOT connect the powered port of the LNB power supply to the
 SDR interface. Permanent damage may occur to your SDR and/or your computer.
@@ -91,6 +99,13 @@ SDR interface. Permanent damage may occur to your SDR and/or your computer.
 cable.
 
 3. Turn the LNB power supply on.
+
+>NOTE: If using a power injector designed for "Single Wire Multiswitch" (SWM)
+>systems, the ports are typically labeled as follows. The **non-powered** port
+>is labeled as “Signal to IRD”, which means "signal to integrated
+>receiver/decoder". This is the port that should be connected to the
+>RTL-SDR. The **powered** port, in turn, is labeled “Signal to SWM”. This is the
+>port that should be connected to the LNB.
 
 ## 5. Run the Blockstream Satellite Receiver
 
@@ -109,9 +124,9 @@ frequency_parameter = your_satellite_frequency - your_lnb_lo_frequency
 ```
 
 To find your satellite's frequency, first go to
-http://blockstream.com/satellite/satellite and understand which one is your
-satellite (covering your location). You should see the frequency listed in
-MHz. Then adjust for your LNB LO frequency.
+[blockstream.com/satellite](https://blockstream.com/satellite/#satellite_network-coverage)
+and understand which one is your satellite (covering your location). You should
+see the frequency listed in MHz. Then adjust for your LNB LO frequency.
 
 For example, if your LNB has an LO frequency of 10750 MHz and you're connecting
 to Eutelsat 113 at 12026.15 MHz, the frequency parameter becomes 1276.15 MHz,
@@ -207,6 +222,14 @@ will display a message following the pattern that follows:
 --------------------------------------------------------------------------------
 ```
 
+**NOTE**
+
+> If you successfully see the flat 200 kHz signal band, but you don't see it
+> being centralized as above, you can try running in "scan mode". To do so, just
+> relaunch the application using the `-s` flag. For example, run:
+>
+>    `blocksat-rx-gui -f 1276150000 -g 40 -s`
+
 4. Once you have located the signal and frequency correction is operating
    successfully, switch to the `Frame Sync` tab in the GUI. In particular,
    observe the plot entitled **"Frame Timing Metric"**. You should expect to see
@@ -239,33 +262,20 @@ periodically in the console:
 If frame synchronization is not yet acquired, subtly adjust the azimuth,
 elevation and/or rotation of your LNB until you achieve improvements.
 
-**Optimize:**
-
-Regardless of the case (peak acquired or not) observe the plot labeled
-**"Preamble Matched Filter Peak vs. Time"** in the same GUI page. It shows a
-peak value that is related to the frame timing metric and, more importantly, it
-shows how this peak varies over time. Try to improve it as much as you can while
-subtly moving your antenna angles. The higher the peak values, the better.
-
-![PMF Peak vs. Time](img/frame_sync_found_pmf_peak.png?raw=true "PMF Peak vs. Time")
-
-5. Assuming the best performance has already been achieved in the `Frame Sync`
-page, switch to the `Phase Sync` page. You should see a constellation of 4 point
-clouds. The more compact the point clouds are, the better your signal quality:
+5. Now switch to the `Phase Sync` page. You should see a constellation of 4
+point clouds. The more compact the point clouds are, the better your signal
+quality:
 
 ![Constellation Diagram](img/costs_loop_syms_found.png?raw=true "Constellation")
 
-6. Everything is good already, but why not push even further? Switch to the
-`SNR` page. Try to get the best SNR you can. Again, while attempting very gentle
-movements to your antenna, see if you can get the values within the two plots
-(the so-called *Modulation Error Ratio*) to improve. If an improvement is
-achievable, it will likely be observed in both plots of this page.
+The higher the SNR, the more concentrated the clouds are. Hence, the next step
+is to try to optimize the SNR.
 
-![SNR](img/snr_page_static.png?raw=true "SNR")
-
-This can also be achieved by inspecting the console logs. The SNR measurement
-corresponding to the upper plot of the above figure is periodically printed in
-the console, as follows:
+To do so, first go back to `Freq. Sync` tab in the GUI. Prepare to keep an eye
+on the Blockstream Satellite signal (the 200 KHz flat level) while concurrently
+observing the SNR measurements displayed in the console. Then, make very gentle
+changes to elevation, azimuth and/or LNB skew. You should look for the logs in
+the console as the ones below. Try to get the best SNR value you can.
 
 ```
 [Timestamp] SNR [===================                     ] 8.9559 dB
@@ -274,9 +284,10 @@ the console, as follows:
 [Timestamp] SNR [===================                     ] 9.0793 dB
 ```
 
-Lastly, we recommend performing some quick experiments with the gain parameter
-passed to the script. Try different values between 0 and 50 and see if the SNR
-improves, for example:
+6. Lastly, with the antenna fixed, we recommend performing some quick
+experiments with the gain parameter of the receiver. This is a command line
+argument to the receiver application. Try different values between 0 and 50 and
+see if the SNR improves, for example:
 
 ```
 # Attempt 1
@@ -285,11 +296,6 @@ blocksat-rx-gui --freq 1276150000 --gain 35
 # Attempt 2
 blocksat-rx-gui --freq 1276150000 --gain 45
 ```
-
-**NOTE:**
-
-> The peaks in the Frame Sync page are highly dependent on the SNR level. If the
-> SNR is enhanced, the peaks should be improved too. Double check that.
 
 ## 7. Next Steps
 

@@ -1,7 +1,7 @@
 ## Dependencies
 
 Two software components are needed in order to build and install the Blockstream
-Satellite receiver:
+Satellite receiver from source:
 
 >GNU Radio: http://gnuradio.org (Version 3.7.10 or greater)
 >
@@ -31,8 +31,9 @@ dnf install gnuradio-3.7.11* gr-osmosdr
 yum install gnuradio-3.7.11* gr-osmosdr
 ```
 
-**NOTE:** For some distributions, you will also need to install the
-GNU Radio development package. For example:
+**NOTE:** For the Fedora/RHEL/CentOS distributions, you will also need to
+install the GNU Radio development package. Run:
+
 ```
 # On Fedora
 dnf install gnuradio-devel
@@ -45,7 +46,7 @@ yum install gnuradio-devel
 
 After installing GNU Radio and OsmoSDR, the next step is to build and install
 the building blocks of the Blockstream Satellite receiver. To do so, at the root
-folder of the repository, run:
+folder of the `satellite` repository, run:
 
 ```
 $ make framers
