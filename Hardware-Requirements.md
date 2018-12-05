@@ -55,13 +55,26 @@ operates from 10.7 GHz to 11.7 GHz would NOT work.
 >distinct frequency sub-bands within the Ku band, the so-called "low band" (10.7
 >to 11.7 GHz) and "high band" (11.7 to 12.75 GHz). This type of LNB can indeed
 >be used in a Blockstream Satellite receiver setup. However, you should be aware
->that in order to switch the sub-band that a Universal LNB operates, a 22 kHz
->tone must be sent to it. Since the setup described in this guide is
->receiver-only, it is not able to generate the 22 kHz tone by itself. In this
->case, a "22 kHz tone generator" is needed and supposed to be placed inline with
->the LNB. Alternatively, in case the default sub-band (low or high) that the
->Universal LNB operates already suits the frequency you need in your coverage
->area, you can use the LNB without a tone generator.
+>that a 22 kHz tone must be sent to the Universal LNB in order to switch its
+>sub-band. Since the setup described in this guide is receiver-only, it is not
+>able to generate the 22 kHz tone by itself. In this case, a "22 kHz tone
+>generator" is needed. The exception would be in case the default sub-band
+>(typically the low band, from 10.7 to 11.7 GHz) that the Universal LNB operates
+>already suits the frequency you need in your coverage area, in which case you
+>can use the LNB without a tone generator.
+>
+>In case you do need the other sub-band (i.e. the high band) of the Universal
+>LNB, you will need to place the 22 kHz tone generator inline between the LNB
+>and the power inserter. This is because the tone generator uses power from the
+>inserter while delivering the tone directly to the LNB.
+>
+>Such tone generators can be found in the market as pure
+>generators. Alternatively, you can get a "satellite finder" device that embeds
+>a 22 kHz generator internally. If choosing the latter, it is important to note
+>that the satellite finder must be one that can be used inline between the power
+>supply and LNB, namely one with signal input (from LNB) and output (towards
+>power inserter), i.e. with two connectors. Some finders have just a single
+>connector as they are not intended to be used inline.
 
 ### Polarization
 
@@ -80,10 +93,10 @@ Blockstream Satellite.
 Most LNBs will have a local oscillator (LO) stability parameter referred to as
 “LO stability”, or metrics such as "LO accuracy" and "LO drift". These are
 normally specified in +/- XX Hz, kHz or MHz. A stability specification of `<=
-+/- 200 kHz` is preferable. However, if you would like (or you need) to use a
-less stable LNB, it can also be used. The difference is that, in this case, you
-will need to run the system in **Scan Mode**, as described in
-[[Running the system|Running-the-System#scan_mode]].
++/- 200 kHz` is preferable for better performance. However, if you would like
+(or you need) to use a less stable LNB, it can also be used. The difference is
+that, in this case, you will need to run the system in **Scan Mode**, as
+described in [[Running the system|Running-the-System#scan_mode]].
 
 An LNB that relies on a phase-locked loop (PLL) frequency reference is typically
 more accurate and stable. Hence, we advise to look for a PLL LNB, instead of a
@@ -95,30 +108,46 @@ traditional dielectric oscillator (DRO) LNB.
 > signals reflected by the satellite dish and feeds them into the LNB, towards
 > the receiver. The acronym LNBF stands for "LNB with feedhorn" and refers to
 > the LNB that already contains an integrated feedhorn. This is the most typical
-> nowadays and, for this reason, often the term LNB already refers to LNBF
-> implicitly. For convenience, we advise to use an LNBF.
+> nowadays and, for this reason, almost always the term LNB already refers to a
+> LNBF implicitly. To avoid confusion, we advise to look for an LNBF.
 
 **In Summary:**
 
 You are advised to use a Ku band PLL LNBF with linear polarization and LO
-stability ideally within `+- 200 kHz`. The LNB should be suitable for the
-frequency of the satellite covering your location and preferably not a Universal
-LNB.
+stability ideally within `+- 200 kHz` or less. The LNB should be suitable for
+the frequency of the satellite covering your location and preferably not a
+Universal LNB.
 
-## <a name="power"></a>  3. LNB Power Supply
+## <a name="power"></a>  3. LNB Power Inserter
 
 Most LNBs require anywhere from 13 VDC to 30 VDC to be injected on its coaxial
-port. Since this is a common requirement, many power injectors exist for this
-purpose.
+port. For TV receivers, it is normally the receiver that provides power to the
+LNB directly via the coaxial cable, so you wouldn't see an external power supply
+in such setups. However, there are systems that rely on external power injectors
+and, for this reason, these can be found easily in the market.
 
-Be sure to check the power requirement of your LNB and ensure that your power
-injector matches.
+One particular technology that requires a power supply is the one known as
+"Single Wire Multiswitch" (SWM). You can look for an SWM power inserter and use
+it in your setup.
+
+Just be sure to check the power/voltage requirement of your LNB and ensure that
+your power injector matches. Also, note that some LNBs known as "dual
+polarization LNBs" use the supplied voltage to switch between polarization
+options. For instance, in the case of dual polarization linear LNB, to switch
+between horizontal and vertical polarization. Thus, for example, by supplying 13
+VDC you have horizontal, while with 18 VDC you have vertical
+polarization. Please consider this when pointing your antenna if that is your
+case.
 
 ## <a name="mount"></a> 4. LNB Mounting Bracket
 
-While the dish likely comes with a mounting bracket, you’ll need one designed to
-accept a universal LNB. These attach to the feed arm of the antenna and have a
-circular ring that will accept a universal LNB.
+The dish likely comes with a mounting bracket, but you’ll need one designed to
+accept a generic LNB. Also, it is good to have a bracket that is flexible for
+rotation of the LNB, so that you can control its "skew". Although all mounting
+brackets do allow rotation, some can be limited in the rotation range.
+
+Such mounting brackets attach to the feed arm of the antenna and have a circular
+ring that will accept a generic LNB.
 
 ## <a name="sdr"></a>  5. Software Defined Radio Interface
 
@@ -142,6 +171,3 @@ connectors to make these interfaces.
 connector and some use MCX. Be sure to order the correct cable and adapters to
 make the necessary connections.
 
-Many antennas will come with mounting hardware, but you may need additional or
-different hardware depending on your installation. Check with the antenna
-manufacturer for the correct mounting hardware.
