@@ -1,3 +1,22 @@
+## Run Bitcoin FIBRE
+
+The Blockstream Satellite receiver feeds received data into an output named pipe
+that is supposed to be read by the Bitcoin FIBRE application. In case you don't
+have Bitcoin FIBRE installed, do so before proceeding:
+
+>Bitcoin FIBRE: http://bitcoinfibre.org
+
+Bitcoin Fibre uses the same `bitcoin.conf` configuration file as Bitcoin Core.
+Configure as needed and start `bitcoind` with the following parameters after the
+receiver (above) is running:
+
+```
+./bitcoind -fecreaddevice=/tmp/blocksat/bitcoinfibre
+```
+
+**NOTE:** The Blockstream Satellite receiver will create the
+`/tmp/blocksat/bitcoinfibre` file.
+
 ## Run the Receiver
 
 After installing the Blockstream Satellite receiver, a few receiver applications
@@ -158,17 +177,4 @@ PC:
 ```
 blocksat-rx-upper-gui -i 10.0.0.1 -p 5201
 ```
-
-## Run Bitcoin FIBRE
-
-Bitcoin Fibre uses the same `bitcoin.conf` configuration file as Bitcoin Core.
-Configure as needed and start `bitcoind` with the following parameters after the
-receiver (above) is running:
-
-```
-./bitcoind -fecreaddevice=/tmp/async_rx
-```
-
-**NOTE:**
-The Blockstream Satellite receiver will create the `/tmp/async_rx` file.
 

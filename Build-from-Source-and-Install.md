@@ -1,3 +1,46 @@
+## Dependencies
+
+Two software components are needed in order to build and install the Blockstream
+Satellite receiver:
+
+>GNU Radio: http://gnuradio.org (Version 3.7.10 or greater)
+>
+>gr-osmosdr: https://github.com/osmocom/gr-osmosdr
+
+When installing these, just make sure to pick suitable versions. For GNU Radio,
+look for version 3.7.10 or later. The `gr-osmosdr`, then, needs to be compatible
+with the chosen GNU Radio version.
+
+The following commands attempt to install 3.7.11, but you can try 3.7.10 or any
+later version in case 3.7.11 is unavailable.
+
+**Debian/Ubuntu**:
+```
+apt install gnuradio=3.7.11\* gr-osmosdr
+```
+
+**Fedora**
+
+```
+dnf install gnuradio-3.7.11* gr-osmosdr
+```
+
+**RHEL/CentOS**
+
+```
+yum install gnuradio-3.7.11* gr-osmosdr
+```
+
+**NOTE:** For some distributions, you will also need to install the
+GNU Radio development package. For example:
+```
+# On Fedora
+dnf install gnuradio-devel
+
+# On RHEL/CentOS
+yum install gnuradio-devel
+```
+
 ## Build from Source and Install
 
 After installing GNU Radio and OsmoSDR, the next step is to build and install
@@ -44,10 +87,4 @@ $ sudo make install
 Further issues are listed at the
 [[Frequent Issues and Questions page|Frequent-Issues-and-Questions]].
 
-## Blockstream Satellite ISO
 
-As mentioned in the previous page, instead of building and installing the
-software yourself you can download a ready-to-use Fedora 27 ISO image with
-Blockstream Satellite receiver installed:
-
-[Blockstream Satellite ISO Image](https://my.pcloud.com/publink/show?code=XZQyrf7ZNmuHB65tbM8s83yAjF47i8tofrIy)
