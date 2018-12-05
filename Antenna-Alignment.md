@@ -8,8 +8,7 @@ Before mounting your satellite dish, it is important to consider the antenna
 alignment angles required for your specific location of interest. To obtain
 these, first use the tool below, available within Blockstream's coverage page:
 
-http://blockstream.com/satellite/satellite (click on the satellite dish icon
-above the upper right corner of the coverage map).
+[Dish Alignment Tool](https://blockstream.com/satellite/#satellite-resources)
 
 After entering your address or latitude/longitude, this tool will give you three
 parameters, azimuth, elevation and polarization angles, explained next.
