@@ -31,7 +31,7 @@ dnf install gnuradio-3.7.11* gr-osmosdr
 yum install gnuradio-3.7.11* gr-osmosdr
 ```
 
-**NOTE:** For the Fedora/RHEL/CentOS distributions, you will also need to
+**NOTE 1:** For the Fedora/RHEL/CentOS distributions, you will also need to
 install the GNU Radio development package. Run:
 
 ```
@@ -40,6 +40,13 @@ dnf install gnuradio-devel
 
 # On RHEL/CentOS
 yum install gnuradio-devel
+```
+
+**NOTE 2:** In CentOS, you need the EPEL package (or another source) in order to
+find the `gnuradio` and `gr-osmosdr` packages. You can install using:
+
+```
+yum install epel-release
 ```
 
 ## Build from Source and Install
