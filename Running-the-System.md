@@ -89,35 +89,33 @@ For more options, check the help:
 blocksat-rx -h
 ```
 
-## <a name="split_mode"></a> Split Receiver Mode (Using Raspberry Pi)
+## <a name="split_mode"></a> Split Receiver Mode
 
-The split receiver mode is intended to support the case where a Raspberry Pi or
-any small form factor computer is connected to the LNB/dish and the data is
-ultimately supposed to be processed at another PC. This can be useful when, due
-to space and cabling limitations, it is preferable to use a small form factor
-computer connected to the antenna.
+The split receiver mode is intended to support the case where one computer (SDR
+host) is connected to the SDR/LNB/dish and the data is ultimately supposed to be
+processed at another host. This can be useful when, due to space and cabling
+limitations, it is preferable to use a small form factor computer connected to
+the antenna.
 
-<img src="img/split_rx.png" width="80%"/>
+In this mode, the receiver stack is split between the SDR host and the PC. The
+SDR host implements the lower part of the stack, namely the layer that is closer
+to the physical medium. The other host, then, implements the upper part of the
+stack and delivers the data to the Bitcoin FIBRE application. They communicate
+to each other via TCP/IP.
 
-In this mode, the receiver stack is split between the Raspberry Pi and the
-PC. The Raspberry Pi implements the lower part of the stack, namely the layer
-that is closer to the physical medium. The PC, then, implements the upper part
-of the stack and delivers the data to the Bitcoin FIBRE application. They
-communicate to each other via TCP/IP.
-
-To use this setup, first, in the Raspberry Pi, run:
+To use this setup, first, in the SDR host, run:
 ```
 blocksat-rx-lower -f [freq_in_hz] -i [IP] -p [Port]
 ```
-where `[ip]` should be set to the IP address of the local (Raspberry Pi's)
+where `[ip]` should be set to the IP address of the local
 network interface and port is the TCP port to be used.
 
 **NOTE**:
 
 > 1. The `blocksat-rx-lower` application behaves as TCP server, so it should be
 > executed first.
-> 2. In case multiple network interfaces are used in the Raspberry Pi, make sure
-> to use the IP address of the interface that is in the same network of the PC.
+> 2. In case multiple network interfaces are used in the SDR host, make sure to
+> use the IP address of the interface that is in the same network of the PC.
 
 Then, in the PC, run:
 ```
@@ -128,12 +126,12 @@ where `[Server IP]` and `[Server Port]` are the ones that were used for the
 
 **NOTE**:
 > 1. The upper Rx behaves as client to the TCP server opened in the lower Rx.
-> 2. The receive data flow streamed from the Raspberry Pi to the PC requires
-> around 10 to 12 Mbps.
+> 2. The receive data flow streamed from the SDR host to the PC requires around
+> 10 to 12 Mbps.
 
 **Example:**
 
-Raspberry PI:
+SDR host:
 ```
 blocksat-rx-lower -f 1276150000 -i 10.0.0.1 -p 5201
 ```
@@ -149,7 +147,7 @@ There are also Rx Lower and Rx Upper applications featuring a real-time GUI for
 debugging and monitoring. These are named with `-gui` suffix. Following the
 above example, the GUI applications would be launched similarly by:
 
-Raspberry PI:
+SDR host:
 ```
 blocksat-rx-lower-gui -f 1276150000 -i 10.0.0.1 -p 5201
 ```
