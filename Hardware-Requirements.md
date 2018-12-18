@@ -26,7 +26,7 @@ with the frequency band that suits your coverage region.
 
 Blockstream Satellite operates in Ku band and C band, depending on region. Ku
 band is used in North America, South America, Africa and Europe. C band is used
-in Asia.
+in Asia-Pacific region.
 
 >C band:     3.4 GHZ - 4.2 GHz
 >
