@@ -2,8 +2,7 @@
 
 ### [[Home]]
 
-### Coverage
-[[About|Coverage-Area]]
+### [Coverage Map](https://blockstream.com/satellite/#satellite_network-coverage)
 
 ### Hardware Requirements
 [[Hardware|Hardware-Requirements]]

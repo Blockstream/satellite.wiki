@@ -4,7 +4,7 @@ requirements, installation and configuration.
 
 Please refer to the instructions given in each page below:
 
-1. [[Satellite Coverage|Coverage-Area]]
+1. [Satellite Coverage](https://blockstream.com/satellite/#satellite_network-coverage)
 2. [[Hardware Requirements|Hardware-Requirements]]
 3. Software Installation
     1. [[From binary packages|Install-Using-Binary-Packages]]
