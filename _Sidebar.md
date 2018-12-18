@@ -1,25 +1,23 @@
 # Blockstream Satellite
-**[[Home]]**
+
+### [[Home]]
 
 ### Coverage
-**[[About|Coverage-Area]]**
+[[About|Coverage-Area]]
 
 ### Hardware Requirements
-**[[Hardware|Hardware-Requirements]]**
+[[Hardware|Hardware-Requirements]]
 
 ### Software Build/Installation
-
-**[[Software dependencies|Software-Requirements]]**
-
-**[[Satellite receiver installation|Satellite-Receiver-Software-Installation]]**
+[[From binary packages|Install-Using-Binary-Packages]]
+[[From source|Build-from-Source-and-Install]]
 
 ### Antenna set-up
-**[[Aligning your antenna|Antenna-Alignment]]**
+[[Aligning your antenna|Antenna-Alignment]]
 
 ### Run
-**[[Running the System|Running-the-System]]**
+[[Running the System|Running-the-System]]
 
 ### Additional Information
-**[[Understanding the GUI]]**
-
-**[[Frequent issues and questions|Frequent-Issues-and-Questions]]**
+[[Understanding the GUI]]
+[[Frequent issues and questions|Frequent-Issues-and-Questions]]
