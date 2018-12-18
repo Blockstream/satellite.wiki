@@ -6,7 +6,7 @@ become available in the system. The two main applications are named
 without the GUI, respectively. The other applications are explained later in
 this guide.
 
-### GUI Mode
+## GUI Mode
 
 In order to launch the receiver in GUI mode, run:
 
@@ -31,7 +31,7 @@ You can see a full list of optional parameter using the help:
 blocksat-rx-gui -h
 ```
 
-### Non-GUI Mode
+## Console-only Mode
 
 In order to run the lighter receiver that does not provide any GUI (only console
 logs), execute:

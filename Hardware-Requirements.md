@@ -1,6 +1,6 @@
 To utilize the Blockstream Satellite network, you must have the following
 hardware at a minimum:
-1. [45cm Ku band satellite dish (antenna)](#dish)
+1. [Satellite dish (antenna)](#dish)
 2. [LNB (linear polarization w/ LO stability <= 200 kHz)](#lnb)
 3. [LNB power supply](#power)
 4. [LNB mounting bracket](#mount)
@@ -10,19 +10,23 @@ hardware at a minimum:
 These items are available from resellers around the world and we are currently
 working with a vendor to provide complete kits and components.
 
-## <a name="dish"></a> 1. Minimum 45cm Satellite Dish (bigger is better)
+## <a name="dish"></a> 1. Minimum 45cm/60cm Satellite Dish (bigger is better)
 
-Blockstream Satellite is designed to work with small antennas of only 45cm in
-diameter.  However, a larger antenna is always better. When possible, we
-recommend installing an antenna larger than 45cm if one is readily available.
-60cm, 90cm, and 1.2m antennas are readily available.
+Blockstream Satellite is designed to work with small antennas. In Ku band, it is
+expected to work with antennas of only 45cm in diameter, while in C band it is
+expected to work with 60cm or higher. However, a larger antenna is always
+better. When possible, we recommend installing an antenna larger than the
+referred minimum if one is readily available. 60cm, 90cm, and 1.2m antennas are
+readily available.
 
 Other than size, the only additional requirement is that the antenna will work
-with Ku band and higher frequencies.
+with the frequency band that suits your coverage region.
 
 ### Satellite Frequency Bands
 
-Blockstream Satellite operates in Ku band.
+Blockstream Satellite operates in Ku band and C band, depending on region. Ku
+band is used in North America, South America, Africa and Europe. C band is used
+in Asia.
 
 >C band:     3.4 GHZ - 4.2 GHz
 >
@@ -31,9 +35,10 @@ Blockstream Satellite operates in Ku band.
 >Ka band:  17.7 GHz - 21.2 GHz
 
 You can always use antennas designed for higher frequencies. For example, an
-antenna designed for Ka band will work, as it is designed for higher frequencies
-than the one used by Blockstream Satellite. However, a C band antenna will not
-work, as it is designed for frequencies lower than Ku band.
+antenna designed for Ka band will work for Ku band and C band, as it is designed
+for higher frequencies than the one used by Blockstream Satellite. However, a C
+band antenna will not work for Ku band, as it is designed for frequencies lower
+than Ku band.
 
 ## <a name="lnb"></a> 2. LNB
 
@@ -113,10 +118,10 @@ traditional dielectric oscillator (DRO) LNB.
 
 **In Summary:**
 
-You are advised to use a Ku band PLL LNBF with linear polarization and LO
-stability ideally within `+- 200 kHz` or less. The LNB should be suitable for
-the frequency of the satellite covering your location and preferably not a
-Universal LNB.
+You are advised to use a PLL LNBF with linear polarization and LO stability
+ideally within `+- 200 kHz` or less. The LNB should be suitable for the
+frequency of the satellite covering your location and preferably not a Universal
+LNB.
 
 ## <a name="power"></a>  3. LNB Power Inserter
 

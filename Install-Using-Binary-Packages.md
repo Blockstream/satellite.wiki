@@ -48,5 +48,4 @@ yum install epel-release
 
 > <sup>*</sup>Note regarding CentOS 7: at the moment, the binary package for
 > this distribution/release installs solely the console-only receiver
-> applications. It does not install the applications that feature a GUI, due to
-> missing dependencies.
+> applications. It does not install the applications that feature a GUI.
