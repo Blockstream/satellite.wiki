@@ -167,7 +167,7 @@ and receiving data from the Blockstream Satellite network.
 
 [[Back]](#toc)
 
-## <a name="age"></a> 7. Auto. Gain Control
+## <a name="agc"></a> 7. Auto. Gain Control
 
 The last GUI tab allows monitoring of the automatic gain controller. In summary,
 the goal of an automatic gain control (AGC) scheme is to scale the input signal
