@@ -91,7 +91,7 @@
     sudo yum install cppunit-devel
     ```
 
-6. Error `‘list’ object has no attribute ‘get’` on headless CentOS build.
+6. <a name="display_server"></a> Error `‘list’ object has no attribute ‘get’` on headless CentOS build.
 
     The build of the Rx applications (launched by `make`) relies on
     the GNU Radio Companion Compiler ("grcc") tool, which in turn
@@ -169,7 +169,7 @@
    in your system. Assuming 64-bit systems, the default path will either be
    `/usr/local/lib64/python2.7/site-packages` on RedHat/Fedora or
    `/usr/local/lib/python2.7/dist-packages` on Ubuntu. Double check by looking
-   into one of these directories and searching for `framers` and `blockstream`
+   into one of these directories and searching for `framers` and `blocksat`
    folders.
 
    In case you can't find these folders, you can manually discover where the
@@ -202,10 +202,10 @@
     If when running the receiver the program exits due to `segmentation fault`,
     you can check whether this is related to the Blockstream Satellite GNU Radio
     out-of-tree (OOT) modules. By OOT modules, we mean the `framers` and
-    `blockstream` modules, the former within the `gr-framers` folder and the
-    latter within the `gr-blocksat` folder of the root folder in this
-    project. In the sequel, we will take the `blockstream` module as reference
-    in the examples, but the same procedure applies to the `framers` module.
+    `blocksat` modules, the former within the `gr-framers` folder and the latter
+    within the `gr-blocksat` folder of the root folder in this project. In the
+    sequel, we will take the `blocksat` module as reference in the examples, but
+    the same procedure applies to the `framers` module.
 
     Before starting to debug, ensure that `ldconfig` is (or was) executed after
     module installation. This step is automatically executed when running `sudo
@@ -213,11 +213,11 @@
     skipped in case you installed the modules using the instructed "make
     install" commands (check the install logs).
 
-    Next, you should verify that the "blockstream" (or "framers") module can be
+    Next, you should verify that the "blocksat" (or "framers") module can be
     successfully imported in Python. To do so, run:
 
     ```
-    python2.7 -c "import blockstream"
+    python2.7 -c "import blocksat"
     ```
 
     If nothing is printed, it means that the module can indeed be imported. The
@@ -227,13 +227,20 @@
 
     There are two things to verify regarding shared libraries: 1) that they can
     be located and 2) that they can be correctly loaded. To double check that
-    the *blockstream* shared libraries can be found, you can inspect the `ldd`
+    the *blocksat* shared libraries can be found, you can inspect the `ldd`
     output on the swig-generated shared library files. For example, assuming
     that your library path is at `/usr/local/lib/python2.7/dist-packages`
     (e.g. on Ubuntu), you can run:
 
     ```
-    ldd /usr/local/lib/python2.7/dist-packages/blockstream/_blockstream_swig.so  | grep blockstream
+    ldd /usr/local/lib/python2.7/dist-packages/blocksat/_blocksat_swig.so  | grep blocksat
+    ```
+
+    If your library is instead at `/usr/local/lib64/python2.7/site-packages`
+    (e.g. on Fedora), run:
+
+    ```
+    ldd /usr/local/lib64/python2.7/site-packages/blocksat/_blocksat_swig.so | grep blocksat
     ```
 
     The above command should point to the shared library `.so` file. If,
@@ -250,17 +257,17 @@
     ```
 
     When the above `ldd` command already points to the shared library file, but
-    the `import blockstream` Python command still fails, then it is likely that
+    the `import blocksat` Python command still fails, then it is likely that
     the problem is in the library itself. This can be inspected by looking at
     the library loading logs. To do so, set the `LD_DEBUG` environmental
     variable to `libs` and then attempt to import the module in Python. For
-    example, for the `blockstream` module, run:
+    example, for the `blocksat` module, run:
 
     ```
-    LD_DEBUG=libs python -c "import blockstream"
+    LD_DEBUG=libs python -c "import blocksat" 2>&1 | grep "blocksat"
     ```
 
-    Subsequently, check the occurrences of "blockstream" in the logs and check
+    Subsequently, check the occurrences of "blocksat" in the logs and check
     whether they are error-free. If not, then there is probably a problem in the
     source code. In this case, please feel free to raise an issue or contact us
     directly.
