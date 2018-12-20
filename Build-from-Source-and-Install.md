@@ -72,9 +72,12 @@ yum install make cmake swig pkg-config doxygen graphviz gcc-c++ cppunit-devel
 
 ## Build from Source and Install
 
-After installing GNU Radio and OsmoSDR, the next step is to build and install
-the building blocks of the Blockstream Satellite receiver. To do so, at the root
-folder of the `satellite` repository, run:
+### Build and install gr-blocksat and gr-framers
+
+After installing prerequisites, the next step is to build and install the
+building blocks of the Blockstream Satellite receiver, that is, the GNU Radio
+Out-of-Tree (OOT) modules named `gr-blocksat` and `gr-framers`. To do so, at the
+root folder of the `satellite` repository, run:
 
 ```
 $ make framers
@@ -83,7 +86,10 @@ $ make blocksat
 $ sudo make install-blocksat
 ```
 
-Before proceeding, ensure that the installed Python packages can be found:
+### Verify the Python packages
+
+Before proceeding, ensure that the installed Python packages for *framers* and
+*blocksat* can be found:
 
 ```
 python -c "import framers; help(framers)"
@@ -91,22 +97,27 @@ python -c "import blocksat; help(blocksat)"
 ```
 
 If nothing is displayed, then follow the solution in
-[[Import Error (FAQ page).|Frequent-Issues-and-Questions#import_error]].
-If you are on Fedora or CentOS, you will likely need to add the path as follows:
+[[Import Error (FAQ page)|Frequent-Issues-and-Questions#import_error]].
+If you are on Fedora or CentOS, you will likely need to include the path as
+follows:
 
 ```
 export PYTHONPATH=/usr/local/lib64/python2.7/site-packages:$PYTHONPATH
 ```
 
-Also, to prevent any errors on the next steps, make sure that the `framers` and
-`blocksat` shared libraries installed above can also be successfully located.
+### Verify the shared libraries
 
-If your are on Ubuntu, then you will likely need to run:
+Also, to prevent any errors on the next steps, make sure that the shared
+libraries from `framers` and `blocksat` that were installed above can indeed be
+located by your system.
+
+If your are on Ubuntu, you will likely need to run:
+
 ```
 ldd /usr/local/lib/python2.7/dist-packages/blocksat/_blocksat_swig.so  | grep blocksat
 ```
 
-In contrast, if you are on Fedora/CentOS, you will need to run:
+Meanwhile, if you are on Fedora/CentOS, you will probably need to run:
 
 ```
 ldd /usr/local/lib64/python2.7/site-packages/blocksat/_blocksat_swig.so | grep blocksat
@@ -114,7 +125,7 @@ ldd /usr/local/lib64/python2.7/site-packages/blocksat/_blocksat_swig.so | grep b
 
 If the result is `not found`, then follow the solution in
 [[Segmentation Fault (FAQ page)|Frequent-Issues-and-Questions#seg_fault]]. This
-will probably involve adding the path `/usr/local/lib` (on Ubuntu )or
+will involve adding a path like `/usr/local/lib` (on Ubuntu) or
 `/usr/local/lib64` (on Fedora/CentOS) to the search path of shared libraries,
 as follows:
 
@@ -129,7 +140,9 @@ export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH
 Once the Python packages and the shared libraries are within reach, move to the
 next step.
 
-Build and install the Blockstream Satellite receiver applications:
+### Build and install the receiver applications
+
+To do so, run:
 ```
 $ make
 $ sudo make install
@@ -159,7 +172,7 @@ $ sudo make install
 
 ### Possible Issues:
 
-1. `blockstream` or `framers` cannot be found ("ImportError")
+1. `blocksat` or `framers` cannot be found ("ImportError")
 
    Ensure that Python can load modules from the location where `gr-framers` and
    `gr-blocksat` were installed. See the information in
