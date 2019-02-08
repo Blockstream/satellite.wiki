@@ -176,7 +176,7 @@ $ sudo make install
 
    Ensure that Python can load modules from the location where `gr-framers` and
    `gr-blocksat` were installed. See the information in
-   [[Import Error (FAQ page).|Frequent-Issues-and-Questions#import_error]]
+   [[Import Error (FAQ page)|Frequent-Issues-and-Questions#import_error]].
 
 2. *Block key "blocksat_xxx" not found*
 

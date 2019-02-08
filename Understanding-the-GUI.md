@@ -9,7 +9,7 @@ pages, as well as an overview of the underlying concepts. The information is
 organized in correspondence to the GUI tab labels, as follows:
 
 <a name="toc"></a>
-1. [SNR](#snr)
+1. [Overview](#overview)
 2. [Frame Sync](#frame)
 3. [Frequency Synchronization](#freq)
 4. [Timing Synchronization](#timing)
@@ -17,13 +17,26 @@ organized in correspondence to the GUI tab labels, as follows:
 6. [Demodulation](#demod)
 7. [Automatic Gain Control](#agc)
 
-## <a name="snr"></a> 1. SNR
+## <a name="overview"></a> 1. Overview
 
-SNR stands for signal-to-noise ratio and, as the name suggests, consists in a
-metric used to evaluate the quality of the signal in the presence of noise. The
-bigger the value is, the more the signal prevails when compared to the
-underlying noise. Hence, during antenna positioning, you should generally
-attempt to maximize these measurements.
+The overview tab presents several metrics and plots of interest in one single
+place: the spectrum, the spectrogram, the signal root mean square (RMS) level,
+two measurements of *Modulation Error Ratio* (MER), the constellation, the bit
+error rate (BER) and frame synchronization state. Some of these metrics are
+repeated in other tabs and, correspondingly, detailed later in this guide.
+
+The spectrum and spectrogram plots are especially useful when pointing the
+antenna. This is where the user readily sees the signal energy. The Blockstream
+Satellite signal spans a bandwidth of 200 kHz, so the signal energy appears as
+illustrated in the following animated GIF.
+
+![SNR Page](img/overview_page.gif)
+
+The MER measurements indicate the receiver's signal-to-noise ratio (SNR). As the
+name suggests, an SNR evaluates the quality of the signal in the presence of
+noise. The bigger the value is, the more the signal prevails when compared to
+the underlying noise and the easier it is to decode the signal. Hence, during
+antenna positioning, you should generally attempt to maximize it.
 
 There are a few mathematical definitions related to SNR and the one specifically
 being displayed in this page is more strictly called *Modulation Error Ratio*
@@ -34,23 +47,27 @@ incoming signal (the so-called *frame synchronizer* block). The second (at the
 bottom), in turn, is the MER corresponding to the signal in the input to the
 decoder.
 
-One important difference between the two MER measurements is that the top MER
-plot is always being displayed, while the bottom one is only measured once frame
-boundaries are successfully identified in the incoming signal. Hence, if you are
-still positioning your antenna, you should not expect to see updates to the
-bottom plot until the antenna is picking the signal reasonably well. Another
-relevant observation is that you should expect the bottom MER values to be
-slightly higher than the measurements in the top-most plot. This is because the
-MER computed in the input to the decoder benefits from all baseband processing
-blocks in the receiver prior to the information decoder. These blocks, in turn,
-work very hard to improve signal quality as much as possible before decoding is
-attempted.
+One important difference between the two MER measurements is that the left-hand
+side MER plot is always being displayed, while the right-hand side one (input to
+decoder) is only measured once frame boundaries are successfully identified in
+the incoming signal. That is, the right-hand side MER is only displayed after
+frame synchronization is in **locked** state, as indicated in the bottom left
+corner. Hence, if you are still positioning your antenna, you should not expect
+to see updates to the MER on the right-hand side until the antenna is picking
+the signal reasonably well.
 
-The following animated GIF shows one example of operation. You should generally
-seek at a minimum an SNR around this level. Nevertheless, note that higher
-values are always preferable.
+<!-- Another relevant observation is that you should expect the bottom MER values to -->
+<!-- be slightly higher than the measurements in the top-most plot. This is because -->
+<!-- the MER computed in the input to the decoder benefits from all baseband -->
+<!-- processing blocks in the receiver prior to the information decoder. These -->
+<!-- blocks, in turn, work very hard to improve signal quality as much as possible -->
+<!-- before decoding is attempted. -->
 
-![SNR Page](img/snr_page.gif)
+The above animated GIF shows one example of operation. You should generally seek
+an SNR around 7 dB or more. Nevertheless, note that higher values are always
+preferable. As the SNR gets lower, a consequence is that the bit error rate
+(BER) tends to increase. You can monitor the BER in the bottom left corner of
+the overview page.
 
 [[Back]](#toc)
 
