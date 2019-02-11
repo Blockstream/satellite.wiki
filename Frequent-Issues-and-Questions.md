@@ -233,7 +233,7 @@
     (e.g. on Ubuntu), you can run:
 
     ```
-    ldd /usr/local/lib/python2.7/dist-packages/blocksat/_blocksat_swig.so  | grep blocksat
+    ldd /usr/local/lib/python2.7/dist-packages/blocksat/_blocksat_swig.so | grep blocksat
     ```
 
     If your library is instead at `/usr/local/lib64/python2.7/site-packages`
