@@ -14,7 +14,7 @@ organized in correspondence to the GUI tab labels, as follows:
 3. [Frequency Synchronization](#freq)
 4. [Timing Synchronization](#timing)
 5. [Phase Synchronization](#phase)
-6. [Demodulation](#demod)
+6. [Decoding](#decoding)
 7. [Automatic Gain Control](#agc)
 
 ## <a name="overview"></a> 1. Overview
@@ -173,14 +173,32 @@ approximately static clouds of points around the constellation symbols.
 
 [[Back]](#toc)
 
-## <a name="demod"></a> 6. Demodulation
+## <a name="decoding"></a> 6. Decoding
 
-The demodulation page plots the information being decoded in the receiver. It
-presents both the stream of bits and the corresponding stream of bytes. You
-should expect bits and bytes moving around once your receiver is properly set-up
-and receiving data from the Blockstream Satellite network.
+As discussed [earlier](#timing), the transmitter maps a stream of bits into a
+stream of symbols. The receiver, correspondingly, recovers a stream of bits back
+from a stream of symbols. This is the so-called decoding process, which is done
+after the previous phase synchronization step and which can be monitored in the
+decoding page of the GUI.
 
-![Phase Sync Page](img/demodulation_page.gif)
+The decoding page shows the input and output of the [Turbo
+decoder](https://en.wikipedia.org/wiki/Turbo_code) that is used in the
+receiver. The input is a stream of log likelihood ratios (LLRs), which
+essentially indicate the likelihood of a given bit being 0 or 1. A high positive
+LLR value corresponds to high confidence that the bit is a 0, while a very
+negative LLR value indicates the bit is a 1. The decoder takes those LLR values
+and goes a step further. It processes long groups of bits called *codewords* and
+maps them to shorter groups of bits called *datawords*. In our case, each
+codeword has 18444 bits and is mapped to a dataword of 6144 bits. In this
+process, the decoder can detect and correct bit errors, so that information can
+be recovered more reliably. The result in the output of the decoder is a stream
+of bits corresponding to datawords, which are then plotted in the bottom of this
+GUI page.
+
+You should expect LLRs and bits to be moving around once your receiver is
+properly set-up and receiving data from the Blockstream Satellite network.
+
+![Phase Sync Page](img/decoding_page.gif)
 
 [[Back]](#toc)
 
