@@ -262,9 +262,9 @@ periodically in the console:
 If frame synchronization is not yet acquired, subtly adjust the azimuth,
 elevation and/or rotation of your LNB until you achieve improvements.
 
-5. Now switch to the `Phase Sync` page. You should see a constellation of 4
-point clouds. The more compact the point clouds are, the better your signal
-quality:
+5. Now switch to the `Phase Sync` page. You should see a constellation composed
+by two clouds of points, one close to "-1" and the other close to "+1". The more
+compact the point clouds are, the better your signal quality:
 
 ![Constellation Diagram](img/costas_loop_syms_found_bpsk.png?raw=true "Constellation")
 
@@ -278,10 +278,11 @@ changes to elevation, azimuth and/or LNB skew. You should look for the logs in
 the console as the ones below. Try to get the best SNR value you can.
 
 ```
-[Timestamp] SNR [===================                     ] 8.9559 dB
-[Timestamp] SNR [===================                     ] 8.9760 dB
-[Timestamp] SNR [===================                     ] 9.0228 dB
-[Timestamp] SNR [===================                     ] 9.0793 dB
+[Timestamp] SNR [================                        ] 7.4401 dB
+[Timestamp] SNR [================                        ] 7.5041 dB
+[Timestamp] SNR [================                        ] 7.3762 dB
+[Timestamp] SNR [================                        ] 7.3644 dB
+[Timestamp] SNR [================                        ] 7.4068 dB
 ```
 
 6. Lastly, with the antenna fixed, we recommend performing some quick
