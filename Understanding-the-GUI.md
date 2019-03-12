@@ -27,10 +27,10 @@ repeated in other tabs and, correspondingly, detailed later in this guide.
 
 The spectrum and spectrogram plots are especially useful when pointing the
 antenna. This is where the user readily sees the signal energy. The Blockstream
-Satellite signal spans a bandwidth of 200 kHz, so the signal energy appears as
+Satellite signal spans a bandwidth of 300 kHz, so the signal energy appears as
 illustrated in the following animated GIF.
 
-![SNR Page](img/overview_page.gif)
+![SNR Page](img/overview_page_bpsk.gif)
 
 The MER measurements indicate the receiver's signal-to-noise ratio (SNR). As the
 name suggests, an SNR evaluates the quality of the signal in the presence of
@@ -51,7 +51,7 @@ One important difference between the two MER measurements is that the left-hand
 side MER plot is always being displayed, while the right-hand side one (input to
 decoder) is only measured once frame boundaries are successfully identified in
 the incoming signal. That is, the right-hand side MER is only displayed after
-frame synchronization is in **locked** state, as indicated in the bottom left
+frame synchronization is in **LOCKED** state, as indicated in the bottom left
 corner. Hence, if you are still positioning your antenna, you should not expect
 to see updates to the MER on the right-hand side until the antenna is picking
 the signal reasonably well.
@@ -64,7 +64,7 @@ the signal reasonably well.
 <!-- before decoding is attempted. -->
 
 The above animated GIF shows one example of operation. You should generally seek
-an SNR around 7 dB or more. Nevertheless, note that higher values are always
+an SNR around 4 dB or more. Nevertheless, note that higher values are always
 preferable. As the SNR gets lower, a consequence is that the bit error rate
 (BER) tends to increase. You can monitor the BER in the bottom left corner of
 the overview page.
@@ -84,12 +84,11 @@ This GUI page shows three useful plots. First, the one labeled as "Preamble
 Matched Filter Output" (also known as PMF output) corresponds to a mathematical
 operation that ideally results in a prominent peak whenever the start of a frame
 is being processed. This operation is carried in the complex domain, so that the
-result is composed by real and imaginary parts. You can expect to see a peak in
-any of these components, as well as with any sign (a negative peak is perfectly
-acceptable). What really matters is that your antenna is positioned such that
-the referred peaks ultimately appear. If no peak is being observed, it means
-your receiver is not being able to identify any frame within the incoming
-signal.
+result is composed by real and imaginary parts. You can expect to see a peak
+with any sign, positive or negative. What really matters is that your antenna is
+positioned such that the referred peak ultimately appears. If no peak is being
+observed, it means your receiver is not being able to identify any frame within
+the incoming signal.
 
 Secondly, the plot labeled "Frame Timing Metric" (top right) is highly related
 to the PMF output, but with one subtle difference. The timing metric normalizes
@@ -101,11 +100,11 @@ positive one. Refer to the example that follows.
 
 Lastly, the plot at the bottom part of the window gives a further perspective
 related the PMF output. In particular, it plots how the peak of this output
-varies over time, spanning a duration corresponding to 8 consecutive frames. You
-should expect to see the peak values oscillating around a similar value once
-your antenna is well positioned.
+varies over time, spanning a duration corresponding to several consecutive
+frames. You should expect to see the peak values oscillating around a similar
+value once your antenna is well positioned.
 
-![Frame Sync Page](img/frame_sync_page.gif)
+![Frame Sync Page](img/frame_sync_page_bpsk.gif)
 
 [[Back]](#toc)
 
@@ -125,10 +124,10 @@ reference, the amount (in Hz) by which the incoming signal is being corrected in
 frequency can be seen within the "Freq. Offset Estimation" plot, at the bottom
 left corner. Also, the history of estimations taken in the course of the
 previous 60 seconds is presented in the bottom right plot. The following
-animated GIF presents an example result, where an offset of `-110 kHz` is
-corrected during the receiver initialization.
+animated GIF presents an example result, where an offset of approximately `-110
+kHz` is corrected during the receiver initialization.
 
-![Freq. Sync Page](img/freq_sync_page_fll.gif)
+![Freq. Sync Page](img/freq_sync_page_bpsk.gif)
 
 [[Back]](#toc)
 
@@ -136,23 +135,31 @@ corrected during the receiver initialization.
 
 When a transmitter attempts to send information through a digital communications
 system, at some point it maps a stream of bits into numbers that are widely
-known as "symbols", each carrying one or more bits. The digital receiver, in
-turn, when acquiring the radio waves, first converts the analog signal to
-digital form by sampling the incoming signal, then attempts to recover the
-symbols. As explained earlier, the sampling operation results is a sequence of
-numbers. However, only a subset of these numbers actually represent the transmit
-symbols. The receiver needs to find where these symbols are.
+known as "symbols", each carrying one or more bits. For example, with BPSK
+modulation each symbol carries a single bit and it is typical to map bit 0 to
+number "-1" and bit 1 to number "+1".
 
-Generally, when this task is being successful, the result is that the symbols
-(dots in the following plot) lie within clear clouds around points known as
-"constellation points". In this stage, it is perfectly fine for the
-constellation to be rotating. What really matters here is that the points are
-distributed within four visible rotating groups. If all you can see is a single
-cloud with no clear demarcation, then you can infer a problem.
+When the digital receiver is acquiring the radio waves, it first converts the
+analog signal to digital form by sampling the incoming signal, then attempts to
+recover the symbols. As explained earlier, the sampling operation results is a
+sequence of numbers. However, only a subset of these numbers actually represents
+the transmit symbols. The receiver needs to find where these symbols are. This
+is the process known as *symbol timing recovery*.
 
-An example is provided below:
+Generally, when the symbol timing recovery is being successful, the result is
+that the symbols (dots in the following plot) form a rotating annulus. The
+actual receive symbols form "clouds" around their true transmit points, for
+example they are concentrated around "-1" and "+1" for BPSK modulation. However,
+at this point it is perfectly fine for the constellation to be rotating. What
+really matters here is that the points form a rotating ring. Depending on the
+SNR level, the "clouds" of points around the true symbols can be visible at this
+point, but still rotating.
 
-![Timing Sync Page](img/timing_sync_page.gif)
+An example result is provided below. At this SNR level (close 7 dB), the clouds
+of points of the BPSK constellation cannot be distinguished, but one can observe
+the symbols are rotating and forming a ring.
+
+![Timing Sync Page](img/timing_sync_page_bpsk.gif)
 
 [[Back]](#toc)
 
@@ -169,7 +176,7 @@ by means of estimation and attempts to correct it. When this task is being
 successful, you can expect the two plots at the bottom to be showing
 approximately static clouds of points around the constellation symbols.
 
-![Phase Sync Page](img/phase_sync_page.gif)
+![Phase Sync Page](img/phase_sync_page_bpsk.gif)
 
 [[Back]](#toc)
 
@@ -189,7 +196,7 @@ LLR value corresponds to high confidence that the bit is a 0, while a very
 negative LLR value indicates the bit is a 1. The decoder takes those LLR values
 and goes a step further. It processes long groups of bits called *codewords* and
 maps them to shorter groups of bits called *datawords*. In our case, each
-codeword has 18444 bits and is mapped to a dataword of 6144 bits. In this
+codeword has 12300 bits and is mapped to a dataword of 6144 bits. In this
 process, the decoder can detect and correct bit errors, so that information can
 be recovered more reliably. The result in the output of the decoder is a stream
 of bits corresponding to datawords, which are then plotted in the bottom of this
@@ -198,7 +205,7 @@ GUI page.
 You should expect LLRs and bits to be moving around once your receiver is
 properly set-up and receiving data from the Blockstream Satellite network.
 
-![Phase Sync Page](img/decoding_page.gif)
+![Phase Sync Page](img/decoding_page_bpsk.gif)
 
 [[Back]](#toc)
 
@@ -214,6 +221,6 @@ the AGC) are not overflowing and neither underflowing.
 You should expect a visible difference between the input and output spectra of
 the AGC. Refer to the following example:
 
-![Auto. Gain Control Page](img/agc_page.gif)
+![Auto. Gain Control Page](img/agc_page_bpsk.gif)
 
 [[Back]](#toc)
