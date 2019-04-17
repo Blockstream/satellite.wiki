@@ -124,35 +124,61 @@ cable.
 You are almost ready to run the receiver. The only missing step is to compute
 the frequency to be passed as argument to the receiver application.
 
-The frequency parameter is computed based on the frequency of the satellite
-covering your location and the frequency of your LNB's local oscillator (LO)
-frequency, so it is specific to your setup.  In particular, it is given by the
-difference between the two frequencies, as follows:
+The frequency parameter depends on the frequency of the satellite covering your
+location and the frequency of your LNB's local oscillator (LO) frequency, so it
+is specific to your setup. Also, the computation differs slightly for C band and
+Ku band.
+
+For Ku band (either high or low), the frequency parameter is computed as
+follows:
 
 ```
-frequency_parameter = your_satellite_frequency - your_lnb_lo_frequency
+frequency_parameter_ku = satellite_frequency - lnb_lo_frequency
+```
+
+Meanwhile, for C band, it is computed as:
+
+```
+frequency_parameter_c = lnb_lo_frequency - satellite_frequency
 ```
 
 To find your satellite's frequency, first go to
 [blockstream.com/satellite](https://blockstream.com/satellite/#satellite_network-coverage)
-and understand which one is your satellite (covering your location). You should
-see the frequency listed in MHz. Then adjust for your LNB LO frequency.
+and check which one is your satellite (covering your location). Then, find the
+frequency and the corresponding band of the satellite in the table that follows.
 
-For example, if your LNB has an LO frequency of 10750 MHz and you're connecting
-to Eutelsat 113 at 12026.15 MHz, the frequency parameter, given in Hz, becomes
-1,276,150,000 MHz, that is:
+| Satellite          | Band    | Frequency    |
+|--------------------|---------|--------------|
+| Galaxy 18          | Ku High | 12022.85 MHz |
+| Eutelsat 113       | Ku High | 12026.15 MHz |
+| Telstar 11N Africa | Ku Low  | 11476.75 MHz |
+| Telstar 11N Europe | Ku Low  | 11504.02 MHz |
+| Telstar 18V        | C       | 4057.5 MHz   |
+
+For the LNB's LO frequency, check the product's information. The typical LNB LO
+frequencies for the bands of interest are summarized below:
+
+|       LO Frequency |   5.15 GHz |   9.75 GHz |  10.60 GHz |  10.75 GHz |
+| ------------------ | ---------- | ---------- | ---------- | ---------- |
+|               Band |          C |     Ku Low |    Ku High |    Ku High |
+
+Now, pick the correct formula for your signal band and compute the
+parameter. For example, if your LNB has an LO frequency of 10750 MHz and you're
+connecting to Eutelsat 113 at 12026.15 MHz (Ku high band), the frequency
+parameter becomes 1,276,150,000 Hz, that is:
 
 ```
-12,026,150,000 - 10,750,000,000 = 1,276,150,000 Hz.
-   ^            ^          ^
-   ^            ^          ^
-sat_freq - lnb_freq = freq_param
+1,276,150,000 Hz       = 12,026,150,000 Hz   - 10,750,000,000 Hz
+   ^                          ^                     ^
+   ^                          ^                     ^
+frequency_parameter_ku = satellite_frequency - lnb_lo_frequency
 ```
 
 > NOTE: the blocksat receiver application expects the frequency parameter in Hz.
 
-The following table summarizes the frequencies that are required when launching
-the blocksat receiver application, considering the typical LNB LO frequencies:
+The following table summarizes the frequencies (in Hz) that are required when
+launching the blocksat receiver application, considering the typical LNB LO
+frequencies:
 
 |       LO Frequency |   5.15 GHz |   9.75 GHz |  10.60 GHz |  10.75 GHz |
 | ------------------ | ---------- | ---------- | ---------- | ---------- |
@@ -161,12 +187,6 @@ the blocksat receiver application, considering the typical LNB LO frequencies:
 | Telstar 11N Africa |            | 1726750000 |            |            |
 | Telstar 11N Europe |            | 1754020000 |            |            |
 |        Telstar 18V | 1092500000 |            |            |            |
-
-The above frequencies are within the following frequency bands:
-
-|       LO Frequency |   5.15 GHz |   9.75 GHz |  10.60 GHz |  10.75 GHz |
-| ------------------ | ---------- | ---------- | ---------- | ---------- |
-|               Band |          C |     Ku Low |    Ku High |    Ku High |
 
 ## 6. Search for the Blockstream Satellite Signal
 
