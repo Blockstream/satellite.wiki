@@ -137,8 +137,8 @@ export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH
 ```
 
-Once the Python packages and the shared libraries are within reach, move to the
-next step.
+Once the Python packages and the shared libraries are within reach, move on to
+the next step.
 
 ### Build and install the receiver applications
 
