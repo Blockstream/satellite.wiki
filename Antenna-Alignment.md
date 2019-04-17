@@ -2,6 +2,16 @@ Aligning a satellite antenna is a precise procedure. Remember that the
 satellites are over 35,000 km (22,000 mi) away. A tenth of a degree of error
 will miss the satellite by more than 3500 km.
 
+## Table of Contents
+
+- [1. Ideal Mounting Location](#1-ideal-mounting-location)
+- [2. Mount the Antenna](#2-mount-the-antenna)
+- [3. Prepare to Locate the Blockstream Satellite Signal](#3-prepare-to-locate-the-blockstream-satellite-signal)
+- [4. Connect the Equipment](#4-connect-the-equipment)
+- [5. Compute the receiver frequency](#5-compute-the-receiver-frequency)
+- [6. Search for the Blockstream Satellite Signal](#6-search-for-the-blockstream-satellite-signal)
+- [7. Next Steps](#7-next-steps)
+
 ## 1.Ideal Mounting Location
 
 Before mounting your satellite dish, it is important to consider the antenna
@@ -107,12 +117,10 @@ cable.
 >RTL-SDR. The **powered** port, in turn, is labeled “Signal to SWM”. This is the
 >port that should be connected to the LNB.
 
-## 5. Run the Blockstream Satellite Receiver
+## 5. Compute the receiver frequency
 
 You are almost ready to run the receiver. The only missing step is to compute
 the frequency to be passed as argument to the receiver application.
-
-### <a name="freq_param"></a> Compute the frequency parameter
 
 The frequency parameter is computed based on the frequency of the satellite
 covering your location and the frequency of your LNB's local oscillator (LO)
@@ -138,6 +146,24 @@ that is:
    ^            ^          ^
 sat_freq - lnb_freq = freq_param
 ```
+
+The following table summarizes the frequencies that are required for the SDR
+when considering the typical LNB LO frequencies:
+
+|       LO Frequency |   5.15 GHz |   9.75 GHz |  10.60 GHz |  10.75 GHz |
+| ------------------ | ---------- | ---------- | ---------- | ---------- |
+|          Galaxy 18 |            |            | 1422850000 | 1272850000 |
+|       Eutelsat 113 |            |            | 1426150000 | 1276150000 |
+| Telstar 11N Africa |            | 1726750000 |            |            |
+| Telstar 11N Europe |            | 1754020000 |            |            |
+|        Telstar 18V | 1092500000 |            |            |            |
+
+The above frequencies are within the following frequency bands:
+
+|       LO Frequency |   5.15 GHz |   9.75 GHz |  10.60 GHz |  10.75 GHz |
+| ------------------ | ---------- | ---------- | ---------- | ---------- |
+|               Band |          C |     Ku Low |    Ku High |    Ku High |
+
 
 ### Run the Receiver application (GUI mode)
 
