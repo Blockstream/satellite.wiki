@@ -137,18 +137,20 @@ and understand which one is your satellite (covering your location). You should
 see the frequency listed in MHz. Then adjust for your LNB LO frequency.
 
 For example, if your LNB has an LO frequency of 10750 MHz and you're connecting
-to Eutelsat 113 at 12026.15 MHz, the frequency parameter becomes 1276.15 MHz,
-that is:
+to Eutelsat 113 at 12026.15 MHz, the frequency parameter, given in Hz, becomes
+1,276,150,000 MHz, that is:
 
 ```
-12026.15 - 10750.00 = 1276.15 MHz.
+12,026,150,000 - 10,750,000,000 = 1,276,150,000 Hz.
    ^            ^          ^
    ^            ^          ^
 sat_freq - lnb_freq = freq_param
 ```
 
-The following table summarizes the frequencies that are required for the SDR
-when considering the typical LNB LO frequencies:
+> NOTE: the blocksat receiver application expects the frequency parameter in Hz.
+
+The following table summarizes the frequencies that are required when launching
+the blocksat receiver application, considering the typical LNB LO frequencies:
 
 |       LO Frequency |   5.15 GHz |   9.75 GHz |  10.60 GHz |  10.75 GHz |
 | ------------------ | ---------- | ---------- | ---------- | ---------- |
@@ -164,46 +166,37 @@ The above frequencies are within the following frequency bands:
 | ------------------ | ---------- | ---------- | ---------- | ---------- |
 |               Band |          C |     Ku Low |    Ku High |    Ku High |
 
+## 6. Search for the Blockstream Satellite Signal
 
-### Run the Receiver application (GUI mode)
-
-Assuming you have built and installed the receiver as described in the
-**[[installation section|Satellite-Receiver-Software-Installation]]**, now you
-can run:
+The next step is to run the blocksat receiver aplication. At this point, to
+facilitate the antenna alignment, we recommend using the blocksat receiver in
+GUI mode. Later on, once the antenna is pointed, you can switch to the
+lightweight console-only application. To launch the GUI receiver, run:
 
 ```
-blocksat-rx-gui -f [freq_in_hz] -g [gain]
+blocksat-rx-gui -f [freq_in_hz]
 ```
 
-<a name="rx_parameters"></a> **Parameters:**
-
-- `freq_in_hz`: the frequency parameter, **specified in units of Hz**. That is,
-in the previous example where the computed frequency was 1276.15 MHz, the
-parameter would be specified as 1276150000 Hz.
-- `gain`: the gain parameter is a value between 0 and 50. Higher gain values may
-be required for long cable runs or LNBs with weak output. Some experimentation
-may be required to identify the best value for your application, explained
-later.
+where `freq_in_hz` is the frequency parameter, **specified as an integer number
+in units of Hz**.
 
 **Example:**
 
 ```
-blocksat-rx-gui -f 1276150000 -g 40
+blocksat-rx-gui -f 1276150000
 ```
 
-### Possible Issues
+>**Possible Issues**
+>
+>- Ensure that your `PYTHONPATH` environment variable is set to the installed
+>location of `gr-framers` and `gr-blocksat`. Usually
+>`/usr/local/lib64/python2.7/site-packages` on RedHat/Fedora or
+>`/usr/local/lib64/python2.7/dist-packages` on Ubuntu.
+>- Ensure your `LD_LIBRARY_PATH` environment variable is set. Typically
+>`/usr/local/lib64`.
 
-- Ensure that your `PYTHONPATH` environment variable is set to the installed
-location of `gr-framers` and `gr-blocksat`. Usually
-`/usr/local/lib64/python2.7/site-packages` on RedHat/Fedora or
-`/usr/local/lib64/python2.7/dist-packages` on Ubuntu.
-- Ensure your `LD_LIBRARY_PATH` environment variable is set. Typically
-`/usr/local/lib64`.
-
-## 6. Search for the Blockstream Satellite Signal
-
-1. After running `blocksat-rx-gui` according to the above guidelines, click on the
-   `Freq. Sync` tab in the GUI.
+1. After running `blocksat-rx-gui` according to the above guidelines, click on
+   the `Freq. Sync` tab in the GUI.
 
 2. Keep the elevation angle fixed and very slowly move the antenna side to side
    (vary the azimuth angle), until you begin to see a pattern that looks like
