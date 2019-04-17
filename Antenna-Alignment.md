@@ -99,6 +99,8 @@ the laptop.
 
 ## 4. Connect the Equipment
 
+![Hardware Connections](img/hardware_connections.png?raw=true "Hardware Connections")
+
 1. With power disconnected from the LNB power supply, connect the SDR to the
 **non-powered** port on the LNB power supply.
 
