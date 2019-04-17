@@ -218,10 +218,10 @@ blocksat-rx-gui -f 1276150000
 >`/usr/local/lib64`.
 
 1. Once `blocksat-rx-gui` is running, the first objective is to recognize the
-   Blockstream Satellite signal band on the Overview tab of the GUI. Ideally,
-   you would see a flat level spanning a frequency band (in the horizontal axis)
-   of approximately 250 kHz, which corresponds to Blockstream Satellite's
-   nominal system bandwidth.
+   Blockstream Satellite signal band on the plots that are presented in the
+   Overview tab of the GUI. Ideally, you would see a flat level spanning a
+   frequency band (in the horizontal axis) of approximately 250 kHz, which
+   corresponds to Blockstream Satellite's nominal system bandwidth.
 
 2. If you cannot see the signal using your initial pointing parameters, try
    several small adjustments of elevation and azimuth around the angles that
@@ -278,7 +278,7 @@ periodically in the console:
 ```
 
 If frame synchronization has not yet been acquired, you can do some
-troubleshooting. If you see a clear signal in the Overview tab of the GUI, first
+troubleshooting. If you see a clear signal at the Overview tab of the GUI, first
 check the frequency offset of the signal. The receiver can correct a frequency
 offset within `+- 250 kHz`. If the signal band is centered at a frequency beyond
 this range, the options are **1)** to re-launch the receiver with a different
@@ -293,7 +293,7 @@ blocksat-rx-gui -f 1276150000 -s
 
 The scenario of a frequency offset exceeding the correction range is illustrated
 in the screenshot above. Note that the signal band is clearly visible. However,
-it is centered at approximately `-325` kHz. Thus, the frequency recovery
+it is centered at approximately `-325 kHz`. Thus, the frequency recovery
 algorithm cannot correct the frequency and, as a result, frame synchronization
 is not acquired. This situation can also be diagnosed by looking at the
 "Freq. Sync" page of the GUI. The goal is to have the "red curve" (spectrum
@@ -304,22 +304,20 @@ the frequency parameter of the receiver or re-launch it in scan mode.
 
 ![Spectrum Found](img/spectrum_found_bpsk.png?raw=true "Spectrum Found")
 
-Now, if the signal band is clear and centered within `+-250` kHz, but you still
+Now, if the signal band is clear and centered within `+-250 kHz`, but you still
 can't see a peak in the "Frame Sync" page or, correspondingly, you can't get
 `Frame synchronization acquired` log in the console, it is possible that you are
 seeing the wrong signal or pointed to the wrong satellite. If you see two
-similar signal bands, both with an apparent `250` kHz flat level span, try
+similar signal bands, both with an apparent `250 kHz` flat level span, try
 adjusting the frequency parameter such that only one of them is "visible" at a
 time, based on the spectrum plots of the Overview tab. If that doesn't work,
 then it is likely not a signal problem, but rather a satellite problem. Try
 adjusting azimuth and/or elevation again to see if you can find a different
 satellite near the nominal angles that you got from the dish alignment tool.
 
-**ATTENTION:**
-
-In Europe, there is a nearby satellite that transmits a similar signal band on a
-similar frequency. Use the above instructions and particularly the "Frame Sync"
-tab of the GUI in order to know when pointed correctly.
+**ATTENTION:** In Europe, there is a nearby satellite that transmits a similar
+signal band on a similar frequency. Use the above instructions and particularly
+the "Frame Sync" tab of the GUI in order to know when pointed correctly.
 
 4. Now that frame synchronization has been acquired, we are mostly done. At this
    point, we can only pursue some improvements to the signal quality.
@@ -369,7 +367,7 @@ Bitcoin FIBRE application receiving data via the Blockstream Satellite Network.
 For your satellite receiver, you have two options now:
 
 1. Continue running in GUI mode, namely the above `blocksat-rx-gui` application.
-2. Run the lean non-GUI receiver application, that is `blocksat-rx`.
+2. Run the lightweight non-GUI receiver application, that is `blocksat-rx`.
 
 See the [[Running the System|Running-The-System]] guide.
 
