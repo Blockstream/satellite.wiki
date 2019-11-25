@@ -60,7 +60,7 @@ Blockstream Satellite:
 First, you must verify that the input frequency range of the LNB encompasses the
 frequency of the Blockstream Satellite signal in your coverage area. For
 example, if you are located in North America and you are covered by the Galaxy
-18 satellite, your Blockstream Satellite frequency is 12.02285 GHz. Thus, an LNB
+18 satellite, your Blockstream Satellite frequency is 12.01692 GHz. Thus, an LNB
 that operates from 11.7 GHz to 12.2 GHz would work. In contrast, an LNB that
 operates from 10.7 GHz to 11.7 GHz would NOT work.
 

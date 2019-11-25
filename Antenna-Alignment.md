@@ -149,7 +149,7 @@ frequency and the corresponding band of the satellite in the table that follows.
 
 | Satellite          | Band    | Frequency    |
 |--------------------|---------|--------------|
-| Galaxy 18          | Ku High | 12022.85 MHz |
+| Galaxy 18          | Ku High | 12016.92 MHz |
 | Eutelsat 113       | Ku High | 12026.15 MHz |
 | Telstar 11N Africa | Ku Low  | 11476.75 MHz |
 | Telstar 11N Europe | Ku Low  | 11504.02 MHz |
@@ -182,7 +182,7 @@ frequencies:
 
 |       LO Frequency |   5.15 GHz |   9.75 GHz |  10.60 GHz |  10.75 GHz |
 | ------------------ | ---------- | ---------- | ---------- | ---------- |
-|          Galaxy 18 |            |            | 1422850000 | 1272850000 |
+|          Galaxy 18 |            |            | 1416920000 | 1266920000 |
 |       Eutelsat 113 |            |            | 1426150000 | 1276150000 |
 | Telstar 11N Africa |            | 1726750000 |            |            |
 | Telstar 11N Europe |            | 1754020000 |            |            |
