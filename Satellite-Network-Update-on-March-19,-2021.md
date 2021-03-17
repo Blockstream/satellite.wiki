@@ -1,6 +1,6 @@
 On March 19, 2021, at 16:00 UTC, the satellite network will be updated with new signal parameters. Existing basic and pro kit users do not need to take any action, but upgrading is recommended. SDR users are required to upgrade.
 
-The upgrade will be made available on the referred date, on March 19, 2021, at 16:00 UTC. Make sure to check back and this time and proceed with the following steps.
+The software upgrade will be made available on the referred date, on March 19, 2021, at 16:00 UTC. Make sure to check back and this time and proceed with the following steps.
 
 To download the upgraded CLI version, run:
 
