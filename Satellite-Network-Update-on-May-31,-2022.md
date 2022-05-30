@@ -1,4 +1,4 @@
-On May 31, 2022, at 12:00 UTC, the carriers transmitted over the Telstar 11N Africa and Europe regions will be relocated to new frequencies. Hence, users in these regions **must upgrade** the CLI and reconfigure/restart the receiver to continue reception. Users covered by the other satellites do not need to take any action.
+On May 31, 2022, at noon UTC (12:00), the carriers transmitted over the Telstar 11N Africa and Europe regions will be relocated to new frequencies. Hence, users in these regions **must upgrade** the CLI and reconfigure/restart the receiver to continue with the reception. Users covered by the other satellites do not need to take any action.
 
 The required CLI software upgrade will be made available on the referred date, May 31, 2022, by 11:00 UTC (one hour in advance). So make sure to check back around this time and proceed with the following steps.
 
@@ -52,10 +52,16 @@ blocksat-cli usb launch
 
 ## Novra S400 Standalone Receiver
 
-If you are using a Novra S400 standalone receiver (pro kit receiver), run the following command to re-configure the receiver:
+If you are using a Novra S400 standalone receiver (pro kit receiver), run the following command to reconfigure the receiver:
 
 ```
-sudo blocksat-cli standalone cfg --rx-only
+blocksat-cli standalone cfg --rx-only
+```
+
+After that, you can confirm the S400 is locked to the new frequency by relaunching the monitoring tool:
+
+```
+blocksat-cli standalone monitor
 ```
 
 ## Selfsat>IP22 Sat-IP Receiver (Satellite Base Station)
