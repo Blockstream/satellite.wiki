@@ -66,7 +66,7 @@ blocksat-cli standalone monitor
 
 ## Selfsat>IP22 Sat-IP Receiver (Satellite Base Station)
 
-If you are running a Sat-IP receiver, relaunch it to continue with the reception:
+If you are using the Satellite Base Station receiver, relaunch the Sat-IP client to continue with the reception:
 
 ```
 blocksat-cli sat-ip
