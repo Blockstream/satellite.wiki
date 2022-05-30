@@ -19,11 +19,11 @@ The result should be `blocksat-cli 0.4.4`.
 Next, proceed with the receiver-specific instructions given below. Please note that, regardless of your receiver type, you should see the following logs when executing the CLI for the first time after the upgrade:
 
 ```
-> Updating the T11N AFR DL frequency from 11480.7 MHz to 11452.1 MHz
+> INFO   Updating the T11N AFR DL frequency from 11480.7 MHz to 11452.1 MHz
 ```
 or
 ```
-> Updating the T11N EU DL frequency from 11484.3 MHz to 11505.4 MHz
+> INFO   Updating the T11N EU DL frequency from 11484.3 MHz to 11505.4 MHz
 ```
 
 ## SDR Receiver
