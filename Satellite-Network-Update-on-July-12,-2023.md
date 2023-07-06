@@ -32,15 +32,7 @@ blocksat-cli sdr
 
 ## TBS USB Receiver
 
-If you are using a TBS 5927 or TBS 5520SE USB receiver, first, you will need to redefine the channel configuration file:
-
-```
-blocksat-cli cfg channel
-```
-
-Answer "Y" to remove and regenerate the configuration file.
-
-Next, relaunch the receiver:
+If you are using a TBS 5927 or TBS 5520SE USB receiver, stop the receiver and relaunch it by running:
 
 ```
 blocksat-cli usb launch
