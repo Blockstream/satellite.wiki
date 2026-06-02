@@ -1,10 +1,10 @@
-On May 29, 2026, at 14:00 UTC, the Ku-band signal transmitted over the Galaxy 18 (G18) satellite will move to a new frequency. Hence, users in North America covered by this signal will need to upgrade the CLI/GUI and reconfigure or restart the receiver to continue with reception.
+On June 3rd, 2026, at 15:00 UTC, the Ku-band signal transmitted over the Galaxy 18 (G18) satellite will move to a new frequency. Hence, users in North America covered by this signal will need to upgrade the CLI/GUI and reconfigure or restart the receiver to continue with reception.
 
 Users covered by the other signals do not need to take any action.
 
 The new Galaxy 18 downlink center frequency will be **12035.1 MHz**. It will remain **horizontally polarized**.
 
-The required software upgrade is already available. However, if you are covered by Galaxy 18, please apply the upgrade only around the scheduled update time: May 29, 2026, at 14:00 UTC.
+The required software upgrade is already available. However, if you are covered by Galaxy 18, please apply the upgrade only around the scheduled update time: June 3rd, 2026, at 15:00 UTC.
 
 To download the upgraded CLI and GUI versions, run the following:
 
